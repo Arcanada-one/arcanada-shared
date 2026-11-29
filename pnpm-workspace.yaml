@@ -16,8 +16,8 @@ catalog:
   ioredis: ^6.0.0
   ioredis-mock: ^8.9.0
   "rate-limiter-flexible": ^11.2.4
-  "@typescript-eslint/eslint-plugin": ^8.73.0
-  "@typescript-eslint/parser": ^8.73.0
+  "@typescript-eslint/eslint-plugin": ^8.74.0
+  "@typescript-eslint/parser": ^8.74.0
   eslint: ^10.15.0
   prettier: ^3.10.1
   reflect-metadata: ^0.2.2
