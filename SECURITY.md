@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Report security issues privately to **security@arcanada.one**. Do not open a
+Report security issues privately to **security@arcanada.ai**. Do not open a
 public issue for a suspected vulnerability. You will receive an acknowledgement
 within 72 hours.
 

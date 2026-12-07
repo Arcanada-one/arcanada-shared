@@ -58,7 +58,7 @@ import { Rfc7807ExceptionFilter } from "@arcanada/nest-common";
 
 app.useGlobalFilters(
   new Rfc7807ExceptionFilter({
-    baseUri: "https://auth.arcanada.one/errors",
+    baseUri: "https://auth.arcanada.ai/errors",
     // optional: map library-specific errors (e.g. panva oidc-provider) first
     mapException: (e) => mapOidcProviderError(e),
   }),
