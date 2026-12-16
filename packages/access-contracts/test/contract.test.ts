@@ -240,7 +240,7 @@ describe("fail-closed resolution", () => {
         [
           {
             capability: "dev_agents.operate",
-            resource: { kind: "space", id: "aether" },
+            resource: { kind: "space", id: "example-space" },
           },
         ],
         okResponse([
