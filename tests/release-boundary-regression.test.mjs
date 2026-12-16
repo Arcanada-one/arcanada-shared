@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import test from "node:test";
 import { parse } from "yaml";
@@ -176,7 +177,7 @@ test("the actual logger publish tarball contains no internal task IDs", async (t
   const packDirectory = await mkdtemp(join(tmpdir(), "arcanada-logger-pack-"));
   t.after(() => rm(packDirectory, { recursive: true, force: true }));
 
-  await execFileAsync("pnpm", ["--dir", packageDirectory.pathname, "build"], {
+  await execFileAsync("pnpm", ["--dir", fileURLToPath(packageDirectory), "build"], {
     maxBuffer: 10 * 1024 * 1024,
   });
   const { stdout } = await execFileAsync(

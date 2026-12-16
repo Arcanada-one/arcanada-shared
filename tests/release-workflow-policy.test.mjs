@@ -16,7 +16,7 @@ import {
 
 const RELEASE_NODE_VERSION = "22.23.4";
 const NPM_REGISTRY = "https://registry.npmjs.org";
-const SELF_HOSTED_RUNNER = ["self-hosted", "Linux", "X64", "ci-general"];
+const SELF_HOSTED_RUNNER = ["self-hosted", "Linux", "X64", "arcana-ci-general-host"];
 const RELEASE_ARTIFACT_NAME = "release-plan-${{ github.sha }}";
 const PINNED_ACTION_PATTERN = /^[^@\s]+@[0-9a-f]{40}$/;
 const WORKFLOW_KEYS = ["concurrency", "jobs", "name", "on", "permissions"];

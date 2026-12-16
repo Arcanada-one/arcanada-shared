@@ -26,6 +26,6 @@ test("CI runs npm publish --dry-run without secrets.NPM_TOKEN", async () => {
     "self-hosted",
     "Linux",
     "X64",
-    "ci-general",
+    "arcana-ci-general-host",
   ]);
 });
