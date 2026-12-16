@@ -177,9 +177,13 @@ test("the actual logger publish tarball contains no internal task IDs", async (t
   const packDirectory = await mkdtemp(join(tmpdir(), "arcanada-logger-pack-"));
   t.after(() => rm(packDirectory, { recursive: true, force: true }));
 
-  await execFileAsync("pnpm", ["--dir", fileURLToPath(packageDirectory), "build"], {
-    maxBuffer: 10 * 1024 * 1024,
-  });
+  await execFileAsync(
+    "pnpm",
+    ["--dir", fileURLToPath(packageDirectory), "build"],
+    {
+      maxBuffer: 10 * 1024 * 1024,
+    },
+  );
   const { stdout } = await execFileAsync(
     "npm",
     ["pack", "--ignore-scripts", "--pack-destination", packDirectory, "--json"],
