@@ -12,7 +12,7 @@ permissions: {}
 
 jobs:
   prepare:
-    runs-on: [self-hosted, Linux, X64, ci-general]
+    runs-on: [self-hosted, Linux, X64, arcana-ci-general-host]
     permissions:
       contents: read
     outputs:
@@ -74,7 +74,7 @@ jobs:
   version-pr:
     needs: prepare
     if: needs.prepare.outputs.mode == 'version'
-    runs-on: [self-hosted, Linux, X64, ci-general]
+    runs-on: [self-hosted, Linux, X64, arcana-ci-general-host]
     permissions:
       contents: write
       pull-requests: write
@@ -152,7 +152,7 @@ jobs:
     # Operator decision 2026-11-18: npm Trusted Publishing / OIDC is accepted
     # only from GitHub-hosted runners. Publish with secrets.NPM_TOKEN on our
     # self-hosted labels. --provenance is not supported off GitHub-hosted.
-    runs-on: [self-hosted, Linux, X64, ci-general]
+    runs-on: [self-hosted, Linux, X64, arcana-ci-general-host]
     permissions:
       contents: write
     steps:
