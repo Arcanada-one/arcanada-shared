@@ -48,6 +48,23 @@ describe("vocabulary", () => {
     expect(isCapability("spaces.read.extra")).toBe(false);
   });
 
+  it("includes the work_items capabilities and keeps the namespace closed", () => {
+    expect(isCapability("work_items.read")).toBe(true);
+    expect(isCapability("work_items.write")).toBe(true);
+    expect(isCapability("work_items.admin")).toBe(true);
+    expect(isCapability("work_items.delete")).toBe(false);
+    expect(
+      parseEntitlementRequest({
+        subject: SUBJECT,
+        checks: [
+          { capability: "work_items.read" },
+          { capability: "work_items.write", resource: SPACE },
+          { capability: "work_items.admin" },
+        ],
+      }).ok,
+    ).toBe(true);
+  });
+
   it("keeps resource kinds and effects closed", () => {
     expect([...RESOURCE_KINDS]).toEqual(["space"]);
     expect([...EFFECTS]).toEqual(["allow", "deny", "unavailable"]);

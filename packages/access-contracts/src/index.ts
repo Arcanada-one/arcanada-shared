@@ -50,6 +50,9 @@ export const CAPABILITIES = [
   "support.tickets.update",
   "provider_accounts.read_billing",
   "control.authorization.manage",
+  "work_items.read",
+  "work_items.write",
+  "work_items.admin",
 ] as const;
 
 export type Capability = (typeof CAPABILITIES)[number];
