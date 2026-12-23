@@ -1,0 +1,85 @@
+{
+  "pin_version": 1,
+  "retrieved_on": "2026-12-23",
+  "specification": {
+    "name": "OWASP AIVSS",
+    "version": "1.0",
+    "date": "2026-12-22",
+    "url": "https://aivss.owasp.org/assets/OWASP-AIVSS-v1.0.pdf",
+    "repository_path": "assets/OWASP-AIVSS-v1.0.pdf",
+    "last_changed_commit": "2cd0fa9daf47613f51530029539facc0fd3b8991",
+    "sha256": "f9d0a9d0bb05a3ac5e12d759bb05d439086628744f4183cba987443a3f90f312",
+    "license": "not stated by the publisher; not copied here"
+  },
+  "calculator": {
+    "name": "aivss-calc",
+    "version": "1.5.0",
+    "rubric_version": "1.5.0",
+    "repository": "https://github.com/OWASP/www-project-artificial-intelligence-vulnerability-scoring-system",
+    "commit": "3daa49e4621f32c100cd891e8ede86061ace741a",
+    "commit_date": "2026-12-23T01:28:52Z",
+    "source_path": "calculator-source",
+    "source_git_tree": "74b991ac3cd8987d5fb8c9fc3e9c5be0ac35db38",
+    "source_last_changed_commit": "a27767a090d8a6550cfd15a0cd09273e6f2b7906",
+    "published_bundle_url": "https://aivss.owasp.org/calculator/py/aivss_calc.zip",
+    "published_bundle_sha256": "03c921962bd65530f5b5e2316901b59731bd7c045689ee8a6acafaded0537949",
+    "license": "Apache-2.0",
+    "dependencies": [
+      {
+        "name": "cvss",
+        "version": "3.6",
+        "declared": ">=3.6,<4",
+        "license": "LGPL-3.0-or-later",
+        "sdist_sha256": "f21d18224efcd3c01b44ff1b37dec2e3208d29a6d0ce6c87a599c73c21ee1a99"
+      },
+      {
+        "name": "jsonschema",
+        "version": null,
+        "declared": ">=4,<5",
+        "license": "MIT",
+        "sdist_sha256": null
+      }
+    ]
+  },
+  "cvss_reference": {
+    "name": "FIRST CVSS v4.0 calculator",
+    "repository": "https://github.com/FIRSTdotorg/cvss-v4-calculator",
+    "commit": "c5b0d409ae9f57c44264c6ce5f27d89298e1d32a",
+    "commit_date": "2024-08-19T18:50:45Z",
+    "license": "BSD-2-Clause"
+  },
+  "cvss_test_vectors": {
+    "repository": "https://github.com/RedHatProductSecurity/cvss",
+    "tag": "v3.6",
+    "commit": "2f149099257ae06b98cef252efc440bddafe61e5",
+    "sha256": {
+      "vectors_base4": "4130bbd42649ab744bceb67f5da1b4e839398ea958c21a0b182b9693045d6bec",
+      "vectors_modified4": "91f69ea39dfeafa935ea5dabdb16c5e51e9303dec3152bd8aa01a91898108b25",
+      "vectors_random4": "f08ae51760a02610baf7eae44e7ba2f42f26df68f5199a20bb359a69d901ce2a",
+      "vectors_security4": "fefa8bf1a5278593a473cc877c2bafb01148d94ea34aa19a20eba03f5a328999",
+      "vectors_simple4": "edd45ca4befafeaee7ef87f8e3320fd1376c066542893af5a278553d5f0dd937",
+      "vectors_supplemental4": "f93ed72d09f004e93c8ecccbec5a90958d2a21ee1adf0ba213353ca7aa908e1a",
+      "vectors_threat4": "5b0c0dc31ebcf7b04d916b47c97483c4cf777fa40ffe9c7cc68048034a6d3b02"
+    }
+  },
+  "vendored_sha256": {
+    "aivss/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "aivss/THIRD_PARTY_NOTICES.md": "7080ca8e204c520b733e4946f08228e07e0cbffee571c42fed36317fb1ee3195",
+    "aivss/aivss-assessment-input-v1.0.json": "c7a90b38c3fc5e94ae5534699b9a8e115363de08b08337cc7cd279f501fe2790",
+    "aivss/cvss_v4_lookup.json": "04d4722386f20444ec77a7680aa310fae1018c843555247ec2167523d7ae14d7",
+    "aivss/examples/asi-top10-summary.json": "de3fd141885ac1ce561548be780c96964c8db8b670c564b71346705309b00794",
+    "aivss/examples/asi01-example.json": "594b2b05ab6bff26dcac2d182b22d57b386dfa55be0c0685a863d78e8cb7e0dc",
+    "aivss/examples/asi02-example.json": "ba1c618af731864dbd6c693aae28fb5c82455d7cc41cf0754485fe7fabac1822",
+    "aivss/examples/asi03-example.json": "b386aa19feac2663eace2a4decfb8f3a6a6b2f4eab33ff7ff994e6fecbeecf13",
+    "aivss/examples/asi04-example.json": "3ed1f8f16174fc518c39e73e7ad61fe3e6161d633ee98133938f55bcf2bb4a97",
+    "aivss/examples/asi05-example.json": "a5689b499ce9bb7cfc85231ca2f4a252b73ef3ab3f1e087c95da6d7b5b86d66f",
+    "aivss/examples/asi06-example.json": "923ed9fa718ca1ff46a10986401790252fa47e26b1472e74652300f098bd65a0",
+    "aivss/examples/asi07-example.json": "959e56b0d8a3be3fbb16d3503b224c6b498c930d6f4d149a73ea8e6740265083",
+    "aivss/examples/asi08-example.json": "06da7d51c506c5992c5ba60db21862c97aca1cf8c9184f391301048989437923",
+    "aivss/examples/asi09-example.json": "d3d6c112c27f1cb8b6945a726baf477634978ee76c1e8cae91d83a4beb2943a0",
+    "aivss/examples/asi10-example.json": "d13ae1656b37e6e28fca8517be912caebf3d00d25a2ed845039c90dff2b22e0a",
+    "first/LICENSE": "5d672639189da9bda914dd8c847069cc6959135000b17c45262bb742e5d3b392",
+    "first/max_composed.js": "be707cc82c17993a04a84e47b1a8aaa1d0d212b56852254659ce77fd7d959f63",
+    "first/max_severity.js": "f838ecb41bfd5114456e7fa7df8a8449ca2735c176867886fa34bd011dee0b24"
+  }
+}

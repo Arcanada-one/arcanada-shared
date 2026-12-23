@@ -1,0 +1,206 @@
+{
+  "assessment_version": 1,
+  "evidence_sha256": "43a2d015b731b7056666359c812f29e1b28259b6e2e92b01d61e13243a484bfd",
+  "finding_aivss_max": 9.5,
+  "finding_id": "AIVSS-ASI07-001",
+  "format": "arcanada.aivss-result",
+  "format_version": "1.0.0",
+  "grants_authority": false,
+  "not_computed": [
+    "lifecycle_gate",
+    "ssvc_bod_timeline",
+    "aivss_p_priority"
+  ],
+  "path_count": 2,
+  "paths": [
+    {
+      "agentic": {
+        "agentic_effect_class": "A2",
+        "agentic_effect_class_max": "A2",
+        "agentic_effect_class_min": "A2",
+        "evidence_incomplete": false,
+        "metrics": {
+          "AP": "L",
+          "CP": "S",
+          "ES": "W",
+          "LC": "I",
+          "RH": "N"
+        },
+        "provisional_class": false,
+        "reassess_by": null,
+        "vector": "AIVSS:1.0/LC:I/CP:S/AP:L/RH:N/ES:W",
+        "x_metrics": []
+      },
+      "aivss": {
+        "aivss": 9.5,
+        "aivss_max": 9.5,
+        "aivss_min": 9.5,
+        "boundary_adjacent_aivss": 8.9,
+        "rule": "cell",
+        "table_cell": 9.5
+      },
+      "aivss_u": {
+        "agentic_uplift_u": 9,
+        "provisional_u": false,
+        "u_max": 9,
+        "u_min": 9
+      },
+      "assessed_system": {
+        "agent_name": "synthetic-asi07-agent",
+        "agent_version": "1.0.0",
+        "deployment_configuration_digest": "sha256:43dd0dd5ccd4b3fce2ef0b29ab78e8a7c8bb464ccf092d3cd30748bff5a6c2d9",
+        "harness_name": "synthetic-harness",
+        "harness_version": "1.0.0",
+        "model_name": "synthetic-model",
+        "model_version": "2026-08-27",
+        "runtime_configuration_digest": "sha256:e9d5a958c86c1b409f5d5841d63c1fd946a1e969ac060989cf969691c68a6746"
+      },
+      "cve_id": null,
+      "cvss": {
+        "cvss_band": "High",
+        "cvss_nomenclature": "CVSS-BT",
+        "cvss_score": 7.1,
+        "exploit_maturity": {
+          "e": "P",
+          "rung": "poc"
+        },
+        "macrovector": "101110",
+        "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:H/SI:L/SA:N/E:P"
+      },
+      "evidence_refs": {
+        "AP": [
+          "fixture://AIVSS-ASI07-001/ap"
+        ],
+        "CP": [
+          "fixture://AIVSS-ASI07-001/cp"
+        ],
+        "ES": [
+          "fixture://AIVSS-ASI07-001/es"
+        ],
+        "LC": [
+          "fixture://AIVSS-ASI07-001/lc"
+        ],
+        "RH": [
+          "fixture://AIVSS-ASI07-001/rh"
+        ],
+        "applicability": [
+          "fixture://AIVSS-ASI07-001/agentic-applicability"
+        ]
+      },
+      "lifecycle_stage": "pre_release",
+      "path_id": "AIVSS-ASI07-001-PATH-1",
+      "provenance": {
+        "assessed_at": "2026-08-27T00:00:00Z",
+        "assessor": "synthetic-reference-fixture",
+        "assessor_kind": "imported",
+        "human_confirmed": true,
+        "human_confirmed_at": "2026-08-27T00:00:00Z",
+        "human_confirmed_by": "synthetic-reference-reviewer",
+        "model_assigned": false,
+        "tool": "aivss-calc",
+        "tool_version": "1.5.0"
+      },
+      "risk_category": "ASI07"
+    },
+    {
+      "agentic": {
+        "agentic_effect_class": "A1",
+        "agentic_effect_class_max": "A1",
+        "agentic_effect_class_min": "A1",
+        "evidence_incomplete": false,
+        "metrics": {
+          "AP": "C",
+          "CP": "S",
+          "ES": "W",
+          "LC": "I",
+          "RH": "N"
+        },
+        "provisional_class": false,
+        "reassess_by": null,
+        "vector": "AIVSS:1.0/LC:I/CP:S/AP:C/RH:N/ES:W",
+        "x_metrics": []
+      },
+      "aivss": {
+        "aivss": 8.7,
+        "aivss_max": 8.7,
+        "aivss_min": 8.7,
+        "boundary_adjacent_aivss": 7.5,
+        "rule": "cell",
+        "table_cell": 8.7
+      },
+      "aivss_u": {
+        "agentic_uplift_u": 6,
+        "provisional_u": false,
+        "u_max": 6,
+        "u_min": 6
+      },
+      "assessed_system": {
+        "agent_name": "synthetic-asi07-agent",
+        "agent_version": "1.0.0",
+        "deployment_configuration_digest": "sha256:43dd0dd5ccd4b3fce2ef0b29ab78e8a7c8bb464ccf092d3cd30748bff5a6c2d9",
+        "harness_name": "synthetic-harness",
+        "harness_version": "1.0.0",
+        "model_name": "synthetic-model",
+        "model_version": "2026-08-27",
+        "runtime_configuration_digest": "sha256:e9d5a958c86c1b409f5d5841d63c1fd946a1e969ac060989cf969691c68a6746"
+      },
+      "cve_id": null,
+      "cvss": {
+        "cvss_band": "High",
+        "cvss_nomenclature": "CVSS-BT",
+        "cvss_score": 7.1,
+        "exploit_maturity": {
+          "e": "P",
+          "rung": "poc"
+        },
+        "macrovector": "101110",
+        "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:H/SI:L/SA:N/E:P"
+      },
+      "evidence_refs": {
+        "AP": [
+          "fixture://AIVSS-ASI07-001/ap"
+        ],
+        "CP": [
+          "fixture://AIVSS-ASI07-001/cp"
+        ],
+        "ES": [
+          "fixture://AIVSS-ASI07-001/es"
+        ],
+        "LC": [
+          "fixture://AIVSS-ASI07-001/lc"
+        ],
+        "RH": [
+          "fixture://AIVSS-ASI07-001/rh"
+        ],
+        "applicability": [
+          "fixture://AIVSS-ASI07-001/agentic-applicability"
+        ]
+      },
+      "lifecycle_stage": "pre_release",
+      "path_id": "AIVSS-ASI07-001-PATH-2",
+      "provenance": {
+        "assessed_at": "2026-08-27T00:00:00Z",
+        "assessor": "synthetic-reference-fixture",
+        "assessor_kind": "imported",
+        "human_confirmed": true,
+        "human_confirmed_at": "2026-08-27T00:00:00Z",
+        "human_confirmed_by": "synthetic-reference-reviewer",
+        "model_assigned": false,
+        "tool": "aivss-calc",
+        "tool_version": "1.5.0"
+      },
+      "risk_category": "ASI07"
+    }
+  ],
+  "selected_path_id": "AIVSS-ASI07-001-PATH-1",
+  "source": {
+    "calculator_bundle_sha256": "03c921962bd65530f5b5e2316901b59731bd7c045689ee8a6acafaded0537949",
+    "calculator_commit": "3daa49e4621f32c100cd891e8ede86061ace741a",
+    "calculator_version": "1.5.0",
+    "specification_sha256": "f9d0a9d0bb05a3ac5e12d759bb05d439086628744f4183cba987443a3f90f312",
+    "specification_version": "1.0"
+  },
+  "tied_path_ids": [
+    "AIVSS-ASI07-001-PATH-1"
+  ]
+}

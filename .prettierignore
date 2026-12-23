@@ -10,3 +10,8 @@ packages/observation-profile/test/fixtures/
 # Verbatim Agent-Brain observation package (sha256-pinned); formatting would change the pinned bytes.
 packages/access-contracts/src/knowledge-observation-v1.amendment-1.schema.json
 packages/access-contracts/test/fixtures/knowledge-observation-v1/
+
+# Unchanged upstream AIVSS and CVSS files (sha256-pinned); formatting would change the pinned bytes.
+packages/aivss/upstream/
+# Byte-exact calculator output, compared by a test.
+packages/aivss/examples/asi07.result.json
