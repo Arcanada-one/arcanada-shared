@@ -1,7 +1,7 @@
 # @arcanada/logger
 
-Canonical `nestjs-pino` `LoggerModule` for the Arcanada ecosystem, extracted
-from the ecosystem's first production pino configuration in Auth Arcana.
+Canonical `nestjs-pino` `LoggerModule` for the projects of the Arcanada Laboratory (LAST), extracted
+from the laboratory's first production pino configuration in Auth Arcana.
 
 - **`DEFAULT_REDACT_PATHS`** — a generic, frozen list of fast-redact glob
   paths: auth headers (`Authorization`, `Cookie`, `Set-Cookie`) and the common
@@ -47,7 +47,7 @@ export class AppModule {}
 
 ### Adding service-specific redact paths
 
-`DEFAULT_REDACT_PATHS` covers what any ecosystem service is likely to log.
+`DEFAULT_REDACT_PATHS` covers what any service of the laboratory is likely to log.
 Service-specific secret/PII fields — an OIDC provider's `client_secret`
 wrapper objects, an admin-lookup PII field — are passed as
 `extraRedactPaths`, appended after the defaults rather than forking the list:

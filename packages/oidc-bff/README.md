@@ -9,7 +9,7 @@ passwords, provider federation or personal data authorization.
 handler for `/api/auth/login`, `/api/auth/callback`, `/api/auth/session` and
 POST `/api/auth/logout`. Mount it behind the application's HTTPS origin;
 construct request URLs from trusted server configuration, never an unchecked
-Host or Forwarded header. Preserve every Set-Cookie header. Add the ecosystem's
+Host or Forwarded header. Preserve every Set-Cookie header. Add the laboratory's
 HTTP security headers and apply per-IP/session rate limiting at ingress.
 
 Configuration is server-only. Supply the client secret from protected host
@@ -40,7 +40,7 @@ Opaque Secure HttpOnly host cookies identify server records. ID/access tokens
 never go to browser storage. Every session query checks current provider
 userinfo and exact subject, then checks the local record again. Session lifetime
 is capped at 15 minutes and token expiry. Local logout invalidates the cabinet
-session and pending login; it does not terminate the user's ecosystem account
+session and pending login; it does not terminate the user's Arcanada account
 or every other product session. No refresh token is requested.
 
 ## Change history

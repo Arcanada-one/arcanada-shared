@@ -1,10 +1,10 @@
 # @arcanada/throttle
 
-Two-layer anti-abuse for NestJS backends in the Arcanada ecosystem.
+Two-layer anti-abuse for NestJS backends in the projects of the Arcanada Laboratory (LAST).
 
 - **Layer 1 — named throttlers.** `createThrottlerOptions()` is a typed factory
   over [`@nestjs/throttler`](https://github.com/nestjs/throttler) v6. It pins the
-  ecosystem's `short` / `medium` / `long` convention and tracks each request by
+  laboratory's `short` / `medium` / `long` convention and tracks each request by
   authenticated principal first, source IP second (`buildPrincipalTracker`).
 - **Layer 2 — escalating ban.** `EscalatingBanGuard` (over
   [`rate-limiter-flexible`](https://github.com/animir/node-rate-limiter-flexible))

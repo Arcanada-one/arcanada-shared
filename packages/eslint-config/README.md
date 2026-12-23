@@ -1,6 +1,6 @@
 # @arcanada/eslint-config
 
-Shared flat ESLint config factories for the Arcanada ecosystem (ESLint 9).
+Shared flat ESLint config factories for the projects of the Arcanada Laboratory (LAST) (ESLint 9).
 
 ## Install
 

@@ -1,6 +1,6 @@
 # @arcanada/tsconfig
 
-Shared TypeScript base configurations for the Arcanada ecosystem.
+Shared TypeScript base configurations for the projects of the Arcanada Laboratory (LAST).
 
 ## Install
 

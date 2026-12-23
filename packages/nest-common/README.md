@@ -1,7 +1,7 @@
 # @arcanada/nest-common
 
-Shared NestJS building blocks for the Arcanada ecosystem, extracted from real
-duplication across the ecosystem's backends. Three groups of primitives:
+Shared NestJS building blocks for the projects of the Arcanada Laboratory (LAST), extracted from real
+duplication across the laboratory's backends. Three groups of primitives:
 
 - **`ZodValidationPipe`** — validates a payload against a Zod schema and throws
   the canonical validation-error shape.
@@ -102,7 +102,7 @@ export class MyGuard extends AbstractApiKeyGuard {
 }
 ```
 
-Before extraction the ecosystem carried three divergent shapes. Adopting this
+Before extraction the laboratory's services carried three divergent shapes. Adopting this
 package is a **breaking change** for the response body of consumers that relied
 on the older shapes:
 

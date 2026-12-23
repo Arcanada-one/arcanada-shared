@@ -1,10 +1,11 @@
 # arcanada-shared
 
-Reusable cross-project modules for the Arcanada ecosystem, published as
+Reusable cross-project modules for the projects of Arcanada, the
+Laboratory of Autonomous Systems and Technologies (LAST), published as
 independent packages under the [`@arcanada`](https://www.npmjs.com/org/arcanada)
 npm scope.
 
-The ecosystem runs on a single stack (NestJS, TypeScript, Zod, pino,
+The laboratory runs on a single stack (NestJS, TypeScript, Zod, pino,
 Redis, React) and re-implements the same building blocks across many repos.
 This monorepo extracts those building blocks once, so a security fix, a
 dependency bump, or a new pattern rolls out everywhere at once.
@@ -22,7 +23,7 @@ dependency bump, or a new pattern rolls out everywhere at once.
 | [`@arcanada/jev-decision-templates`](packages/jev-decision-templates) | English JEV decision templates, state whitelists/deny-list, and `validate(template, state)`. | available |
 
 More packages (`@arcanada/throttle`, `@arcanada/nest-common`,
-`@arcanada/logger`, `@arcanada/ui`, …) land as the ecosystem extracts further
+`@arcanada/logger`, `@arcanada/ui`, …) land as the laboratory extracts further
 duplicated code.
 
 ## Development
