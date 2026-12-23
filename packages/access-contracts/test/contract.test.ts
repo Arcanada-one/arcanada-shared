@@ -65,6 +65,39 @@ describe("vocabulary", () => {
     ).toBe(true);
   });
 
+  it("includes the crm capabilities and keeps the namespace closed", () => {
+    const crmCapabilities = [
+      "crm.read",
+      "crm.write",
+      "crm.merge",
+      "crm.delete",
+      "crm.export",
+      "crm.purge",
+      "crm.private.read",
+      "crm.private.write",
+    ] as const;
+    for (const capability of crmCapabilities) {
+      expect(isCapability(capability)).toBe(true);
+    }
+    expect(isCapability("crm.admin")).toBe(false);
+    expect(isCapability("crm.private.delete")).toBe(false);
+    expect(
+      parseEntitlementRequest({
+        subject: SUBJECT,
+        checks: [
+          { capability: "crm.read", resource: SPACE },
+          { capability: "crm.write", resource: SPACE },
+          { capability: "crm.merge", resource: SPACE },
+          { capability: "crm.delete", resource: SPACE },
+          { capability: "crm.export" },
+          { capability: "crm.purge" },
+          { capability: "crm.private.read", resource: SPACE },
+          { capability: "crm.private.write", resource: SPACE },
+        ],
+      }).ok,
+    ).toBe(true);
+  });
+
   it("keeps resource kinds and effects closed", () => {
     expect([...RESOURCE_KINDS]).toEqual(["space"]);
     expect([...EFFECTS]).toEqual(["allow", "deny", "unavailable"]);

@@ -53,6 +53,14 @@ export const CAPABILITIES = [
   "work_items.read",
   "work_items.write",
   "work_items.admin",
+  "crm.read",
+  "crm.write",
+  "crm.merge",
+  "crm.delete",
+  "crm.export",
+  "crm.purge",
+  "crm.private.read",
+  "crm.private.write",
 ] as const;
 
 export type Capability = (typeof CAPABILITIES)[number];
