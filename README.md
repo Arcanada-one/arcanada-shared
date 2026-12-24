@@ -16,8 +16,8 @@ dependency bump, or a new pattern rolls out everywhere at once.
 
 ## Packages
 
-| Package                                                               | Description                                                                                  | Status    |
-| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------- |
+| Package                                                               | Description                                                                                  | Status                             |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------- |
 | [`@arcanada/tsconfig`](packages/tsconfig)                             | Shared TypeScript base configs (`base` / `nestjs` / `react`).                                | in this repository, not on npm yet |
 | [`@arcanada/eslint-config`](packages/eslint-config)                   | Flat ESLint config factories (`nestjs()` / `react()`).                                       | in this repository, not on npm yet |
 | [`@arcanada/jev-decision-templates`](packages/jev-decision-templates) | English JEV decision templates, state whitelists/deny-list, and `validate(template, state)`. | in this repository, not on npm yet |
