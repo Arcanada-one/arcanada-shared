@@ -1,7 +1,7 @@
 # arcanada-shared
 
 Reusable cross-project modules for the projects of Arcanada, the
-Laboratory of Autonomous Systems and Technologies (LAST), published as
+Laboratory of Autonomous Systems and Technologies (LAST), prepared as
 independent packages under the [`@arcanada`](https://www.npmjs.com/org/arcanada)
 npm scope.
 
@@ -18,9 +18,9 @@ dependency bump, or a new pattern rolls out everywhere at once.
 
 | Package                                                               | Description                                                                                  | Status    |
 | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------- |
-| [`@arcanada/tsconfig`](packages/tsconfig)                             | Shared TypeScript base configs (`base` / `nestjs` / `react`).                                | available |
-| [`@arcanada/eslint-config`](packages/eslint-config)                   | Flat ESLint config factories (`nestjs()` / `react()`).                                       | available |
-| [`@arcanada/jev-decision-templates`](packages/jev-decision-templates) | English JEV decision templates, state whitelists/deny-list, and `validate(template, state)`. | available |
+| [`@arcanada/tsconfig`](packages/tsconfig)                             | Shared TypeScript base configs (`base` / `nestjs` / `react`).                                | in this repository, not on npm yet |
+| [`@arcanada/eslint-config`](packages/eslint-config)                   | Flat ESLint config factories (`nestjs()` / `react()`).                                       | in this repository, not on npm yet |
+| [`@arcanada/jev-decision-templates`](packages/jev-decision-templates) | English JEV decision templates, state whitelists/deny-list, and `validate(template, state)`. | in this repository, not on npm yet |
 
 More packages (`@arcanada/throttle`, `@arcanada/nest-common`,
 `@arcanada/logger`, `@arcanada/ui`, …) land as the laboratory extracts further
@@ -53,6 +53,12 @@ publishes the changed packages to npm via **OIDC Trusted Publishing** (no
 long-lived npm token in CI) with provenance attestations. A registry preflight
 fails closed before publish when an allowlisted package has not completed the
 one-time operator bootstrap documented in [`.changeset/README.md`](.changeset/README.md).
+
+## About
+
+Laboratory website: <https://arcanada.ai/en/>. Contact: mail@arcanada.ai.
+
+Project page: <https://arcanada.ai/en/ecosystem/shared-component-library>.
 
 ## License
 
