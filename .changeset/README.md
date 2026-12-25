@@ -8,9 +8,9 @@ Each package is versioned independently (`linked: []`, `fixed: []`).
 
 ## First-publish boundary
 
-The automated release workflow uses npm OIDC Trusted Publishing and never
-stores a long-lived npm token. npm can establish that trust only after a
-package exists. When an allowlisted package is absent from the public registry,
+The automated release workflow publishes with the repository secret `NPM_TOKEN`
+on our own runner; npm Trusted Publishing works only on GitHub-hosted runners.
+When an allowlisted package is absent from the public registry,
 the release preflight stops with `BOOTSTRAP_REQUIRED`; it does not call
 Changesets or attempt any package publication.
 
@@ -21,9 +21,8 @@ is irreversible and may require temporary secret material. The operator must:
 2. Publish that package once through an approved interactive npm flow, using
    temporary credentials that are never stored in GitHub Actions or this
    repository and never pasted into an issue, pull request, or log.
-3. Configure npm Trusted Publishing for
-   `Arcanada-one/arcanada-shared`, workflow `release.yml`, with only the required
-   publish permission.
+3. Create a separate granular npm token, limited to these packages, for the
+   publish step and store it as the repository secret `NPM_TOKEN`.
 4. Revoke any temporary credential, verify the package with
    `npm view <package> version`, and rerun the release workflow.
 

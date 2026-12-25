@@ -242,3 +242,47 @@ test("release-plan preparation rejects a task ID embedded in a tarball", async (
     /PUBLIC_PACKAGE_TASK_ID.*AUTH-9999/,
   );
 });
+
+/** @param {Record<string, unknown>} manifest */
+const inspectManifest = async (manifest) => {
+  const fixture = await mkdtemp(join(tmpdir(), "arcanada-manifest-pack-"));
+  try {
+    await mkdir(join(fixture, "package"));
+    await writeFile(
+      join(fixture, "package", "package.json"),
+      JSON.stringify({
+        name: "@arcanada/logger",
+        version: "0.1.0",
+        publishConfig: { access: "public" },
+        ...manifest,
+      }),
+      "utf8",
+    );
+    const tarball = join(fixture, "fixture.tgz");
+    await execFileAsync("tar", ["-czf", tarball, "-C", fixture, "package"]);
+    await inspectPackedTarball({
+      tarball,
+      expectedName: "@arcanada/logger",
+      expectedVersion: "0.1.0",
+    });
+  } finally {
+    await rm(fixture, { recursive: true, force: true });
+  }
+};
+
+test("release-plan preparation refuses ranges that npm cannot install", async () => {
+  await inspectManifest({ dependencies: { yaml: "^2.9.1" } });
+  for (const range of ["catalog:", "workspace:*", "file:../logger"]) {
+    await assert.rejects(
+      inspectManifest({ dependencies: { yaml: range } }),
+      /PACKAGE_TARBALL_INVALID.*npm cannot install/,
+    );
+  }
+});
+
+test("release-plan preparation refuses a package that asks for provenance", async () => {
+  await assert.rejects(
+    inspectManifest({ publishConfig: { access: "public", provenance: true } }),
+    /PACKAGE_TARBALL_INVALID.*provenance/,
+  );
+});

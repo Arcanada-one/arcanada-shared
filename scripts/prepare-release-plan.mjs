@@ -3,7 +3,7 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { RELEASE_PACKAGES, runReleasePreflight } from "./release-preflight.mjs";
@@ -163,7 +163,7 @@ const buildVersionPlan = async ({ rootDir, planDir }) => {
       "",
       "This pull request was generated from reviewed Changesets in a read-only",
       "preparation job. Merging it publishes only checksum-verified, allowlisted",
-      "package tarballs through npm OIDC Trusted Publishing.",
+      "package tarballs to npm.",
       "",
       "It supersedes earlier open Version Packages pull requests for the same",
       "base branch.",
@@ -217,6 +217,24 @@ export const inspectPackedTarball = async ({
       `PACKAGE_TARBALL_INVALID: expected ${expectedName}@${expectedVersion} with public access, found ${manifest.name}@${manifest.version}.`,
     );
   }
+  for (const field of [
+    "dependencies",
+    "peerDependencies",
+    "optionalDependencies",
+  ]) {
+    for (const [name, range] of Object.entries(manifest[field] ?? {})) {
+      if (/^(?:catalog|workspace|link|file):/.test(String(range))) {
+        throw new Error(
+          `PACKAGE_TARBALL_INVALID: ${expectedName} would ship ${field}.${name} as "${range}", which npm cannot install.`,
+        );
+      }
+    }
+  }
+  if (manifest.publishConfig.provenance) {
+    throw new Error(
+      `PACKAGE_TARBALL_INVALID: ${expectedName} asks for provenance, which npm refuses on self-hosted runners.`,
+    );
+  }
 };
 
 /** @param {{rootDir: string, directory: string, version: string}} options */
@@ -263,11 +281,12 @@ const buildPublishPlan = async ({ rootDir, planDir, candidates }) => {
       );
     }
 
+    // pnpm, not npm: only pnpm replaces "catalog:" and "workspace:" by versions.
     const { stdout } = await run(
-      "npm",
+      "pnpm",
       [
+        "--config.ignore-scripts=true",
         "pack",
-        "--ignore-scripts",
         "--json",
         "--pack-destination",
         packageDirectory,
@@ -275,16 +294,19 @@ const buildPublishPlan = async ({ rootDir, planDir, candidates }) => {
       { cwd: join(rootDir, allowlisted.directory) },
     );
     const result = JSON.parse(stdout);
-    if (!Array.isArray(result) || result.length !== 1 || !result[0]?.filename) {
+    if (typeof result?.filename !== "string" || result.filename === "") {
       throw new Error(
-        `PACKAGE_TARBALL_INVALID: npm pack returned an unexpected result for ${candidate.name}.`,
+        `PACKAGE_TARBALL_INVALID: pnpm pack returned an unexpected result for ${candidate.name}.`,
       );
     }
 
-    const filename = result[0].filename;
-    if (filename.includes("/") || filename.includes(sep)) {
+    const filename = basename(result.filename);
+    if (
+      resolve(packageDirectory, result.filename) !==
+      join(packageDirectory, filename)
+    ) {
       throw new Error(
-        `PACKAGE_TARBALL_INVALID: npm pack returned unsafe filename ${filename}.`,
+        `PACKAGE_TARBALL_INVALID: pnpm pack returned unsafe filename ${result.filename}.`,
       );
     }
     const tarball = join(packageDirectory, filename);
