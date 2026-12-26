@@ -1,0 +1,502 @@
+{
+  "cases": [
+    {
+      "group": "en-on-ru-layout",
+      "query": "пщщпду",
+      "values": ["Google"],
+      "match": true
+    },
+    {
+      "group": "en-on-ru-layout",
+      "query": "еудупкфь",
+      "values": ["Telegram"],
+      "match": true
+    },
+    {
+      "group": "en-on-ru-layout",
+      "query": "пшерги",
+      "values": ["GitHub"],
+      "match": true
+    },
+    {
+      "group": "en-on-ru-layout",
+      "query": "афсуищщл",
+      "values": ["Facebook"],
+      "match": true
+    },
+    {
+      "group": "en-on-ru-layout",
+      "query": "фззду",
+      "values": ["Apple"],
+      "match": true
+    },
+    {
+      "group": "en-on-ru-layout",
+      "query": "цусрфе",
+      "values": ["WeChat"],
+      "match": true
+    },
+    {
+      "group": "en-on-ru-layout",
+      "query": "ПЩЩПДУ",
+      "values": ["Google"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "zyltrc",
+      "values": ["Яндекс ID"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "dr",
+      "values": ["ВК ID"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "gjxnf",
+      "values": ["Почта"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "ntktuhfv",
+      "values": ["Телеграм"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "ueuk",
+      "values": ["гугл"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "rk.x",
+      "values": ["Passkeys", "Ключи доступа"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "RK>X",
+      "values": ["ключ"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "[jcn",
+      "values": ["хостинг"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "'ggk",
+      "values": ["эппл"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "`krf",
+      "values": ["ёлка"],
+      "match": true
+    },
+    {
+      "group": "substring",
+      "query": "gram",
+      "values": ["Telegram"],
+      "match": true
+    },
+    {
+      "group": "substring",
+      "query": "hub",
+      "values": ["GitHub"],
+      "match": true
+    },
+    {
+      "group": "substring",
+      "query": "book",
+      "values": ["Facebook"],
+      "match": true
+    },
+    {
+      "group": "substring",
+      "query": "дек",
+      "values": ["Яндекс"],
+      "match": true
+    },
+    {
+      "group": "substring",
+      "query": "x",
+      "values": ["Yandex"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "GOOGLE",
+      "values": ["google"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "Ｇｏｏｇｌｅ",
+      "values": ["Google"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "cafe",
+      "values": ["Café"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "ёлка",
+      "values": ["Елка"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "елка",
+      "values": ["Ёлка"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "  git   hub ",
+      "values": ["Git Hub"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "МАЙ",
+      "values": ["Майкрософт"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "e-mail",
+      "values": ["E-mail"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "email",
+      "values": ["E-mail"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "vkid",
+      "values": ["VK ID"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "x.com",
+      "values": ["x.com"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "c++",
+      "values": ["C++"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "-m",
+      "values": ["e-mail"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "guge",
+      "values": ["谷歌"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "gu ge",
+      "values": ["谷歌"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "gǔgē",
+      "values": ["谷歌"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "GuGe",
+      "values": ["谷歌"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "ge",
+      "values": ["谷歌"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "pingg",
+      "values": ["苹果"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "dianbao",
+      "values": ["电报"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "weixin",
+      "values": ["微信"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "xingmi",
+      "values": ["通行密钥"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "minglinghang",
+      "values": ["命令行智能体"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "sousuo",
+      "values": ["搜索"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "пгпу",
+      "values": ["谷歌"],
+      "match": false
+    },
+    {
+      "group": "pinyin",
+      "query": "moxing",
+      "values": ["AI 模型接入"],
+      "match": true
+    },
+    {
+      "group": "alias-and-han",
+      "query": "微信",
+      "values": ["WeChat", "微信"],
+      "match": true
+    },
+    {
+      "group": "alias-and-han",
+      "query": "邮",
+      "values": ["Email", "邮箱"],
+      "match": true
+    },
+    {
+      "group": "alias-and-han",
+      "query": "yinhang",
+      "values": ["银行", "yinhang"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "z",
+      "values": ["Яндекс"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "x",
+      "values": ["Почта"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "c",
+      "values": ["Слак"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "b",
+      "values": ["Дискорд"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": ",",
+      "values": ["Яндекс ID б"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": ".",
+      "values": ["ю"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "lt",
+      "values": ["Яндекс"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "ghbdtn",
+      "values": ["Google"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "привет",
+      "values": ["GitHub"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "google",
+      "values": ["Почта"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "123",
+      "values": ["Google"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "gооgle вк",
+      "values": ["Google"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "谷x",
+      "values": ["Яндекс"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "яя",
+      "values": ["Google"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "c++",
+      "values": ["C"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "c#",
+      "values": ["C"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a.b",
+      "values": ["ab cd"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "ws",
+      "values": ["new sale"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "tel!",
+      "values": ["Telegram"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "uge",
+      "values": ["谷歌"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "eg",
+      "values": ["谷歌"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "g",
+      "values": ["谷歌"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "ianbao",
+      "values": ["电报"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "gugo",
+      "values": ["谷歌"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "yinhang",
+      "values": ["银行"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "gege",
+      "values": ["谷歌"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "guge",
+      "values": ["苹果"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "яш",
+      "values": ["电子邮件"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "иг",
+      "values": ["内容发布"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "ош",
+      "values": ["计费与订阅"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "ру",
+      "values": ["政策与合规"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "тут",
+      "values": ["智能体"],
+      "match": false
+    }
+  ]
+}

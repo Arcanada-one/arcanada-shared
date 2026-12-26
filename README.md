@@ -21,6 +21,7 @@ dependency bump, or a new pattern rolls out everywhere at once.
 | [`@arcanada/tsconfig`](packages/tsconfig)                             | Shared TypeScript base configs (`base` / `nestjs` / `react`).                                | in this repository, not on npm yet |
 | [`@arcanada/eslint-config`](packages/eslint-config)                   | Flat ESLint config factories (`nestjs()` / `react()`).                                       | in this repository, not on npm yet |
 | [`@arcanada/jev-decision-templates`](packages/jev-decision-templates) | English JEV decision templates, state whitelists/deny-list, and `validate(template, state)`. | in this repository, not on npm yet |
+| [`@arcanada/layout-search`](packages/layout-search)                   | Substring filter tolerant of a wrong EN/RU keyboard layout, with limited Chinese pinyin.     | in this repository, not on npm yet |
 
 More packages (`@arcanada/throttle`, `@arcanada/nest-common`,
 `@arcanada/logger`, `@arcanada/ui`, …) land as the laboratory extracts further
