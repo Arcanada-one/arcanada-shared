@@ -58,9 +58,10 @@ describe("matchScore and filterBySearch", () => {
 });
 
 describe("punctuation keys, separators, pinyin input", () => {
-  it("scores a query typed on punctuation keys as any other retyped query", () => {
-    expect(matchScore("'[", "эх")).toBe(4);
-    expect(matchScore("`;", "ёж")).toBe(4);
+  it("does not retype a query without letters", () => {
+    for (const query of ["'[", "`;", '{"', ".,"]) {
+      expect(queryVariants(query)).toEqual([{ text: query, converted: false }]);
+    }
   });
 
   it("normalizes the pinyin keys of the caller", () => {
@@ -113,7 +114,7 @@ const READINGS =
   "苹píng 区qū 全quán 任rèn 容róng 入rù 软ruǎn 社shè 身shēn 实shí 室shì 识shí " +
   "市shì 手shǒu 输shū 数shù 书shū 搜sōu 索suǒ 台tái 特tè 体tǐ 同tóng 通tōng " +
   "团tuán 推tuī 维wéi 微wēi 文wén 务wù 习xí 戏xì 享xiǎng 项xiàng 箱xiāng 协xié " +
-  "信xìn 性xìng 型xíng 学xué 验yàn 研yán 钥yào 易yì 忆yì 译yì 音yīn 英yīng " +
+  "信xìn 性xìng 型xíng 学xué 验yàn 研yán 钥yào 钥yuè 易yì 忆yì 译yì 音yīn 英yīng " +
   "用yòng 邮yóu 游yóu 与yǔ 语yǔ 阅yuè 运yùn 政zhèng 智zhì 支zhī 制zhì 知zhī " +
   "助zhù 转zhuǎn 字zì 子zǐ 踪zōng 组zǔ 作zuò";
 

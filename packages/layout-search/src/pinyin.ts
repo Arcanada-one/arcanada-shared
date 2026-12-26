@@ -96,7 +96,7 @@ export const PINYIN_TABLE: Readonly<Record<string, string>> = {
   yong: "用",
   you: "邮游",
   yu: "与语",
-  yue: "阅",
+  yue: "阅钥",
   yun: "运",
   zheng: "政",
   zhi: "智支制知",

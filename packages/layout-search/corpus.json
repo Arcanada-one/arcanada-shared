@@ -499,48 +499,6 @@
       "match": false
     },
     {
-      "group": "ru-on-en-layout",
-      "query": "'[",
-      "values": ["эх"],
-      "match": true
-    },
-    {
-      "group": "ru-on-en-layout",
-      "query": "`;",
-      "values": ["ёж"],
-      "match": true
-    },
-    {
-      "group": "no-false-hit-layout",
-      "query": "<>",
-      "values": ["бюро"],
-      "match": false
-    },
-    {
-      "group": "no-false-hit-layout",
-      "query": "...",
-      "values": ["ююю"],
-      "match": false
-    },
-    {
-      "group": "no-false-hit-layout",
-      "query": "[]",
-      "values": ["хъ"],
-      "match": false
-    },
-    {
-      "group": "no-false-hit-layout",
-      "query": ",.",
-      "values": ["абю"],
-      "match": false
-    },
-    {
-      "group": "no-false-hit-layout",
-      "query": "1;",
-      "values": ["1ж"],
-      "match": false
-    },
-    {
       "group": "punctuation",
       "query": "e-mail",
       "values": ["Email"],
@@ -586,6 +544,114 @@
       "group": "no-false-hit-pinyin",
       "query": "guge",
       "values": ["谷 x 歌"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "'[",
+      "values": ["эх"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "`;",
+      "values": ["ёж"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "{\"",
+      "values": ["Хэш"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "[\"",
+      "values": ["Хэш"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": ".,",
+      "values": ["Юбка"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": ".;",
+      "values": ["Южный"],
+      "match": false
+    },
+    {
+      "group": "punctuation",
+      "query": "node.js",
+      "values": ["NodeJS"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "node.js",
+      "values": ["Node-js"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "node.js",
+      "values": ["Node js"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "x.com",
+      "values": ["Xcom"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "node.js app",
+      "values": ["Node.js-App"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "my v1.2",
+      "values": ["my-v1.2"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "e-mail x.com",
+      "values": ["email x.com"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "new s",
+      "values": ["News"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a b c",
+      "values": ["abc de"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a-b-c",
+      "values": ["abc de"],
+      "match": false
+    },
+    {
+      "group": "pinyin",
+      "query": "miyue",
+      "values": ["通行密钥"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "gesou",
+      "values": ["谷歌 搜索"],
       "match": false
     }
   ]

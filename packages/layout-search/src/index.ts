@@ -52,27 +52,10 @@ export function normalizeSearchText(value: unknown): string {
     .trim();
 }
 
-/** Punctuation that stands in pairs in ordinary text. */
-const PAIRS = new Set(["[]", "{}", "<>", ",."]);
-
-/**
- * Whether a query without letters is made of letter keys only, and is neither
- * one sign repeated nor a usual pair of signs.
- */
-function onLetterKeys(raw: string): boolean {
-  const signs = Array.from(raw.replace(/\s+/g, ""));
-  return (
-    signs.every((c) => c in EN_TO_RU || c in SHIFTED) &&
-    new Set(signs).size > 1 &&
-    !PAIRS.has(signs.join(""))
-  );
-}
-
 /**
  * The normalized query, then its other-layout form when there is one. A query is
- * retyped only when all its letters are Latin, or all are Cyrillic, or it has no
- * letters and could be a word typed on the punctuation keys of the EN layout.
- * The result has two characters or more.
+ * retyped only when all its letters are Latin, or all are Cyrillic, and the
+ * result has two characters or more.
  */
 export function queryVariants(query: unknown): QueryVariant[] {
   const raw = clean(query).trim();
@@ -80,12 +63,11 @@ export function queryVariants(query: unknown): QueryVariant[] {
   if (!text) return [];
   const variants: QueryVariant[] = [{ text, converted: false }];
   const letters = raw.match(/\p{L}/gu)?.join("") ?? "";
-  const keys =
-    /^\p{Script=Latin}+$/u.test(letters) || (!letters && onLetterKeys(raw))
-      ? { ...SHIFTED, ...EN_TO_RU }
-      : /^\p{Script=Cyrillic}+$/u.test(letters)
-        ? RU_TO_EN
-        : null;
+  const keys = /^\p{Script=Latin}+$/u.test(letters)
+    ? { ...SHIFTED, ...EN_TO_RU }
+    : /^\p{Script=Cyrillic}+$/u.test(letters)
+      ? RU_TO_EN
+      : null;
   if (keys) {
     const other = normalizeSearchText(
       Array.from(raw, (c) => keys[c] ?? c).join(""),
@@ -104,9 +86,38 @@ const INSIDE = 3;
 /** Added to every match of a retyped query, so that direct matches rank first. */
 const CONVERTED = 4;
 
-const SEPARATORS = /[\s\-_.]+/g;
-/** Separators of a query that a value may be written without. */
-const INNER_SEPARATORS = /(?<=[\p{L}\p{M}\p{N}])[\s\-_]+(?=[\p{L}\p{N}])/gu;
+const SEPARATOR_RUNS = /([\s\-_.]+)/;
+const ANY_SEPARATORS = "[\\s\\-_.]";
+
+/**
+ * How a name may differ from the query in separators: it may have more of them
+ * anywhere, and it may lack one typed between two runs of letters or digits
+ * when one run has two characters or more, or for a space when both have.
+ * Null for a query of less than three characters besides separators.
+ */
+function separatorPattern(query: string): RegExp | null {
+  // Even places hold the text, odd places the separators between.
+  const parts = query.split(SEPARATOR_RUNS);
+  if (Array.from(parts.filter((_, i) => i % 2 === 0).join("")).length < 3) {
+    return null;
+  }
+  const source = parts.map((part, i) => {
+    if (i % 2 === 0) {
+      return Array.from(part, (c) =>
+        c.replace(/[\^$*+?()[\]{}|\\/]/, "\\$&"),
+      ).join(`${ANY_SEPARATORS}*`);
+    }
+    const sides = [
+      /[\p{L}\p{M}\p{N}]*$/u.exec(parts[i - 1] ?? "")?.[0] ?? "",
+      /^[\p{L}\p{M}\p{N}]*/u.exec(parts[i + 1] ?? "")?.[0] ?? "",
+    ].map((run) => Array.from(run).length);
+    const long = sides.filter((length) => length >= 2).length;
+    const optional =
+      sides.every((length) => length > 0) && long >= (/\s/.test(part) ? 2 : 1);
+    return ANY_SEPARATORS + (optional ? "*" : "+");
+  });
+  return new RegExp(source.join(""), "uy");
+}
 
 function wordStarts(value: string): number[] {
   const starts: number[] = [];
@@ -116,18 +127,22 @@ function wordStarts(value: string): number[] {
   return starts;
 }
 
-function textScore(query: QueryVariant, value: string): number | null {
+function textScore(
+  query: QueryVariant,
+  pattern: RegExp | null,
+  value: string,
+): number | null {
   const q = query.text;
   if (value === q) return EXACT;
   if (value.startsWith(q)) return PREFIX;
   const starts = wordStarts(value);
   if (starts.some((i) => value.startsWith(q, i))) return WORD;
-  const compact = q.replace(INNER_SEPARATORS, "");
   if (
-    Array.from(compact).length >= 3 &&
-    starts.some((i) =>
-      value.slice(i).replace(SEPARATORS, "").startsWith(compact),
-    )
+    pattern &&
+    starts.some((i) => {
+      pattern.lastIndex = i;
+      return pattern.test(value);
+    })
   ) {
     return WORD;
   }
@@ -170,6 +185,20 @@ function spells(
   );
 }
 
+/** Pinyin runs into the next word only from the start of a word. */
+function spellsInWords(
+  latin: string,
+  words: readonly (readonly string[])[],
+  readings: ReadonlyMap<string, string[]>,
+): boolean {
+  return words.some((word, w) => {
+    const rest = words.slice(w).flat();
+    return word.some((_, i) =>
+      spells(latin, i === 0 ? rest : word, i, readings),
+    );
+  });
+}
+
 function compile(
   query: unknown,
   options: SearchOptions,
@@ -177,20 +206,21 @@ function compile(
   const variants = queryVariants(query);
   if (variants.length === 0) return () => EXACT;
   const readings = readingsByCharacter(options.pinyin);
+  const patterns = variants.map((variant) => separatorPattern(variant.text));
   return (values) => {
     let best: number | null = null;
     for (const raw of typeof values === "string" ? [values] : values) {
       const value = normalizeSearchText(raw);
-      const characters = Array.from(value.replace(/ /g, ""));
-      for (const variant of variants) {
-        let score = textScore(variant, value);
+      const words = value.split(" ").map((word) => Array.from(word));
+      for (const [v, variant] of variants.entries()) {
+        let score = textScore(variant, patterns[v] ?? null, value);
         const latin = toLatin(variant.text);
         // Pinyin only as typed: two retyped letters would spell a syllable.
         if (
           !variant.converted &&
           (score === null || score > WORD) &&
           /^[a-z]{2,}$/.test(latin) &&
-          characters.some((_, i) => spells(latin, characters, i, readings))
+          spellsInWords(latin, words, readings)
         ) {
           score = WORD;
         }

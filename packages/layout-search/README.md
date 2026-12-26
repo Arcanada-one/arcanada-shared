@@ -24,22 +24,25 @@ caller: pass them among the values.
   Latin letters and collapsing of spaces.
 - The query as typed matches anywhere in a value, from one character on.
   Punctuation counts: `c++` does not match `C`.
-- From three characters on, a name may differ from the query in separators at the
-  start of a word: spaces, hyphens, underscores and dots of a value are ignored,
-  and in the query only a space, hyphen or underscore between two letters or
-  digits is ignored, never a dot or a sign at either end (`email` finds `E-mail`,
-  `e-mail` finds `Email`, `.git` does not find `GitHub`). The same rule lets
-  `a-b-c` and `a b c` find `abc de`.
+- From three characters on (separators not counted), a match at the start of a
+  word may differ in separators: spaces, hyphens, underscores and dots. The name
+  may have more of them than the query anywhere. It may lack one typed between
+  two runs of letters or digits: a space when both runs have two characters or
+  more (`git hub` finds `GitHub`, `new s` does not find `News`), a hyphen,
+  underscore or dot when at least one has (`node.js` finds `NodeJS`, `a-b-c` does
+  not find `abc de`). Several separators in a row that include a space count as
+  a space. Any other separator of the query needs a separator, of any of these
+  kinds, at the same place in the name.
 - The query is retyped on the other layout only when all its letters are Latin,
-  or all Cyrillic. A query without letters is retyped when all its signs are
-  letter keys of the EN layout (`'[` finds `эх`), unless it is one sign repeated
-  or one of `[]`, `{}`, `<>`, `,.`. The retyped form needs two characters to
-  match the start of a word and three to match inside one, and ranks after every
-  direct match.
+  or all Cyrillic. The retyped form needs two characters to match the start of
+  a word and three to match inside one, and ranks after every direct match.
+- Limit: a query without letters is never retyped, so a word typed on the
+  punctuation keys alone is not found: `'[` does not find `эх`.
 - Pinyin is read from the query as typed, never from the retyped form.
 - Pinyin needs two Latin letters and starts at a syllable: `ge` finds 谷歌,
-  `uge` does not. Tone marks and spaces are optional, in the query and in the
-  value.
+  `uge` does not. Tone marks and spaces are optional. Pinyin runs over a space
+  of the value only from the start of a word: `gugesousuo` finds `谷歌 搜索`,
+  `gesou` does not.
 
 ## Pinyin coverage
 
@@ -48,10 +51,10 @@ laboratory site and of the provider names of the Auth picker:
 
 安报布步策场程持出档登电订动队发翻费份服歌跟工共谷管规果行合户换计记件监间交接界究具决开靠客可控空库劳理力脸令领流录密面命模目内能苹区全任容入软社身实室识市手输数书搜索台特体同通团推维微文务习戏享项箱协信性型学验研钥易忆译音英用邮游与语阅运政智支制知助转字子踪组作
 
-行 has two readings (hang, xing); every other character has the one reading
-that occurs in the source files. A character outside this list is matched only
-as written: it gets no pinyin, and a pinyin query does not run across it. For
-such text, pass the pinyin as an alias among the values, or extend the table:
+行 has two readings (hang, xing) and so has 钥 (yao, yue); every other character
+has the one reading that occurs in the source files. A character outside this
+list is matched only as written: it gets no pinyin, and a pinyin query does not
+run across it. For such text, pass the pinyin as an alias among the values, or extend the table:
 `matchScore("yinhang", "银行", { pinyin: { yin: "银" } })`.
 
 This is not pinyin search over arbitrary Chinese text. Pinyin initials are not
