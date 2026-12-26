@@ -20,8 +20,12 @@ caller: pass them among the values.
 
 ## Rules
 
-- Text is compared after NFKC, lower case, ё -> е, removal of diacritics on
-  Latin letters and collapsing of spaces.
+- Text is compared after NFKC, lower case, ё -> е, removal of soft hyphens
+  (`U+00AD`) and zero-width spaces (`U+200B`), unifying typographic apostrophes
+  (`'`, `’`, `ʼ`) to `'` and hyphens (`U+2010`–`U+2015`) to `-`, removal of
+  combining acute accents (`U+0301`) on Cyrillic letters and diacritics on
+  Latin letters, and collapsing of spaces (`o'neill` finds `O’Neill`, `wifi`
+  finds `Wi‑Fi` and `Wi–Fi` under the hyphen rules, `москва` finds `Мо́сква`).
 - The query as typed matches anywhere in a value, from one character on.
   Punctuation counts: `c++` does not match `C`.
 - Separator-tolerant matching applies at the start of a word for spaces,
@@ -46,8 +50,15 @@ caller: pass them among the values.
     only share letters. Several separators in a row that include a space count
     as a space.
 - The query is retyped on the other layout only when all its letters are Latin,
-  or all Cyrillic. The retyped form needs two characters to match the start of
-  a word and three to match inside one, and ranks after every direct match.
+  or all Cyrillic, and the translated form holds at least two letters or digits
+  (so `лю` does not find `Kafka`, `сю` does not find `Chrome`, `e-` does not
+  find `Услуги`, and `t-` does not find `Ёлка`). The retyped form needs two
+  characters to match the start of a word and three to match inside one, and
+  ranks after every direct match.
+- Separator-tolerant matching is built for a retyped query only when the typed
+  text itself holds a space, dot, underscore or hyphen (so `люк` does not find
+  `Kraken` and `дюна` does not find `Lyft`). Trade-off: `тщвуюоы` still finds
+  `Node.js`, but no longer `NodeJS`.
 - Pinyin is read from the query as typed, never from the retyped form.
 - Pinyin needs two Latin letters and starts at a syllable: `ge` finds 谷歌,
   `uge` does not. Tone marks and spaces are optional. Pinyin runs over a space
@@ -56,11 +67,15 @@ caller: pass them among the values.
 
 ## Limits
 
-- Queries longer than 200 signs (Unicode code points) are cut to 200
-  (`MAX_QUERY_LENGTH`). Separator matching runs without compiling a `RegExp`
-  from query text.
+- Raw query input is cut to 1,000 UTF-16 code units (without splitting a
+  surrogate pair) before normalization, and then cut to 200 signs (Unicode code
+  points, `MAX_QUERY_LENGTH`). Separator matching runs without compiling a
+  `RegExp` from query text.
 - A query without letters is never retyped, so a word typed on the punctuation
   keys alone is not found: `'[` does not find `эх`.
+- Not supported: special letters that do not fold under NFKC/NFD (`ß`, `ø`,
+  `ł`), typing errors, transliteration (`yandex` does not find `Яндекс`), and
+  telephone numbers.
 - `package.json` keeps `"private": true` for now; npm publishing is handled in
   a separate release task.
 

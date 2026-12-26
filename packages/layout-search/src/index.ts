@@ -5,6 +5,9 @@ export { PINYIN_TABLE };
 /** Queries longer than this many code points are cut to this length. */
 export const MAX_QUERY_LENGTH = 200;
 
+/** Raw query input is cut to this many UTF-16 code units before normalization. */
+const MAX_RAW_QUERY_LENGTH = 1000;
+
 /** US QWERTY key -> the character of the same key on the RU ЙЦУКЕН layout. */
 export const EN_TO_RU: Readonly<Record<string, string>> = pairKeys(
   "`qwertyuiop[]asdfghjkl;'zxcvbnm,.",
@@ -44,6 +47,17 @@ const clean = (value: unknown): string =>
     .normalize("NFKC")
     .toLowerCase();
 
+function limitCodeUnits(text: string, max: number): string {
+  if (text.length <= max) return text;
+  let end = max;
+  const last = text.charCodeAt(end - 1);
+  const next = text.charCodeAt(end);
+  if (last >= 0xd800 && last <= 0xdbff && next >= 0xdc00 && next <= 0xdfff) {
+    end--;
+  }
+  return text.slice(0, end);
+}
+
 function limitCodePoints(text: string, max: number): string {
   if (text.length <= max) return text;
   let end = 0;
@@ -56,10 +70,17 @@ function limitCodePoints(text: string, max: number): string {
   return text.slice(0, end);
 }
 
-/** NFKC, lower case, ё -> е, no diacritics on Latin letters, single spaces. */
+/**
+ * NFKC, lower case, ё -> е, typographic apostrophes and hyphens, no soft
+ * hyphen/ZWSP, no Cyrillic acute or Latin diacritics, single spaces.
+ */
 export function normalizeSearchText(value: unknown): string {
   return clean(value)
     .replace(/ё/g, "е")
+    .replace(/[\u00ad\u200b]/g, "")
+    .replace(/[\u2019\u02bc]/g, "'")
+    .replace(/[\u2010-\u2015]/g, "-")
+    .replace(/(\p{Script=Cyrillic})\u0301+/gu, "$1")
     .normalize("NFD")
     .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
     .normalize("NFC")
@@ -68,13 +89,15 @@ export function normalizeSearchText(value: unknown): string {
 }
 
 /**
- * The normalized query, then its other-layout form when there is one. A query is
- * cut to MAX_QUERY_LENGTH code points, and retyped only when all its letters are
- * Latin, or all are Cyrillic, and the result has two characters or more.
+ * The normalized query, then its other-layout form when there is one. Raw input
+ * is bounded before normalization, then cut to MAX_QUERY_LENGTH code points,
+ * and retyped only when all its letters are Latin, or all are Cyrillic, and the
+ * result has at least two letters or digits.
  */
 export function queryVariants(query: unknown): QueryVariant[] {
+  const bounded = limitCodeUnits(String(query ?? ""), MAX_RAW_QUERY_LENGTH);
   const raw = limitCodePoints(
-    clean(query).replace(/\s+/g, " ").trim(),
+    clean(bounded).replace(/\s+/g, " ").trim(),
     MAX_QUERY_LENGTH,
   );
   const text = normalizeSearchText(raw);
@@ -90,7 +113,7 @@ export function queryVariants(query: unknown): QueryVariant[] {
     const other = normalizeSearchText(
       Array.from(raw, (c) => keys[c] ?? c).join(""),
     );
-    if (other !== text && Array.from(other).length >= 2) {
+    if (other !== text && (other.match(/[\p{L}\p{N}]/gu)?.length ?? 0) >= 2) {
       variants.push({ text: other, converted: true });
     }
   }
@@ -534,8 +557,11 @@ function compile(
   const variants = queryVariants(query);
   if (variants.length === 0) return () => EXACT;
   const readings = readingsByCharacter(options.pinyin);
+  const typedHasSeparator = /[ ._-]/.test(variants[0]!.text);
   const matchers = variants.map((variant) =>
-    compileSeparatorMatcher(variant.text),
+    variant.converted && !typedHasSeparator
+      ? null
+      : compileSeparatorMatcher(variant.text),
   );
   const latins = variants.map((variant) => {
     if (variant.converted) return null;

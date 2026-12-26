@@ -797,6 +797,132 @@
       "query": "a b c",
       "values": ["abcde"],
       "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "лю",
+      "values": ["Kafka"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "сю",
+      "values": ["Chrome"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "люк",
+      "values": ["Kraken"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "дюна",
+      "values": ["Lyft"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "ию",
+      "values": ["Bitbucket"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "сюр",
+      "values": ["Chrome"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "e-",
+      "values": ["Услуги"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "t-",
+      "values": ["Ёлка"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "тщвуюоы",
+      "values": ["NodeJS"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "ghbвет",
+      "values": ["Привет"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "ab.",
+      "values": ["a-b"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "ab",
+      "values": ["a-b"],
+      "match": false
+    },
+    {
+      "group": "case-and-form",
+      "query": "o'neill",
+      "values": ["O’Neill"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "oʼneill",
+      "values": ["O’Neill"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "l'oreal",
+      "values": ["L’Oréal"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "wifi",
+      "values": ["Wi\u2011Fi"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "wi-fi",
+      "values": ["Wi\u2011Fi"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "wifi",
+      "values": ["Wi–Fi"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "gitlab",
+      "values": ["Git\u00adLab"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "zoominfo",
+      "values": ["Zoom\u200bInfo"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "москва",
+      "values": ["Мо\u0301сква"],
+      "match": true
     }
   ]
 }

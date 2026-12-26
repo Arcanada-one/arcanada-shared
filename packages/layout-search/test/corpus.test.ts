@@ -204,6 +204,63 @@ describe("digit separators, trailing separators, live typing", () => {
   });
 });
 
+function bestGrowthRatio(runN: () => void, run4N: () => void): number {
+  runN();
+  run4N();
+  let best = Infinity;
+  for (let i = 0; i < 3; i++) {
+    const t0 = performance.now();
+    runN();
+    const dtN = performance.now() - t0;
+    const t1 = performance.now();
+    run4N();
+    const dt4N = performance.now() - t1;
+    const ratio = dt4N / Math.max(dtN, 0.5);
+    if (ratio < best) best = ratio;
+  }
+  return best;
+}
+
+describe("translated separators and typographic normalization", () => {
+  it("blocks translated separators unless the typed query holds one", () => {
+    for (const [query, value] of [
+      ["лю", "Kafka"],
+      ["сю", "Chrome"],
+      ["люк", "Kraken"],
+      ["дюна", "Lyft"],
+      ["ию", "Bitbucket"],
+      ["сюр", "Chrome"],
+      ["e-", "Услуги"],
+      ["t-", "Ёлка"],
+      ["тщвуюоы", "NodeJS"],
+    ] as const) {
+      expect(matchScore(query, value)).toBeNull();
+    }
+    expect(matchScore("тщвуюоы", "Node.js")).toBe(4);
+    expect(matchScore("пше рги", "GitHub")).toBe(6);
+    expect(matchScore("1с", "1C:Enterprise")).toBe(5);
+  });
+
+  it("normalizes typographic apostrophes, hyphens, invisibles, and Cyrillic acute", () => {
+    expect(matchScore("o'neill", "O’Neill")).toBe(0);
+    expect(matchScore("O’Neill", "o'neill")).toBe(0);
+    expect(matchScore("oʼneill", "O’Neill")).toBe(0);
+    expect(matchScore("l'oreal", "L’Oréal")).toBe(0);
+    expect(matchScore("o'neill", "ONeill")).toBeNull();
+    expect(matchScore("wifi", "Wi\u2011Fi")).toBe(2);
+    expect(matchScore("wi-fi", "Wi\u2011Fi")).toBe(0);
+    expect(matchScore("wifi", "Wi–Fi")).toBe(2);
+    expect(matchScore("wifi", "Wi—Fi")).toBe(2);
+    expect(matchScore("wifi", "Wi\u2015Fi")).toBe(2);
+    expect(matchScore("1\u201325", "125")).toBeNull();
+    expect(matchScore("gitlab", "Git\u00adLab")).toBe(0);
+    expect(matchScore("zoominfo", "Zoom\u200bInfo")).toBe(0);
+    expect(matchScore("москва", "Мо\u0301сква")).toBe(0);
+    expect(matchScore("Мо\u0301сква", "москва")).toBe(0);
+    expect(matchScore("и\u0306од", "йод")).toBe(0);
+  });
+});
+
 describe("query length limit and bounded work", () => {
   it("cuts queries longer than 200 signs to 200", () => {
     const q200 = "a".repeat(200);
@@ -217,6 +274,26 @@ describe("query length limit and bounded work", () => {
     expect(Array.from(emojiVariants[0]?.text ?? "").length).toBe(200);
   });
 
+  it("cuts raw input before normalization without splitting a surrogate pair", () => {
+    expect(queryVariants(`${" ".repeat(999)}\u{1F600}`)).toEqual([]);
+    const astral = queryVariants(`a${"\u{1F600}".repeat(600)}`);
+    expect(Array.from(astral[0]?.text ?? "").length).toBe(200);
+    expect(astral[0]?.text).not.toMatch(
+      /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/,
+    );
+
+    const comb8k = `a${"\u0315\u0300".repeat(4000)}`;
+    const comb32k = `a${"\u0315\u0300".repeat(16000)}`;
+    expect(matchScore(comb32k, "a")).toBe(0);
+    expect(matchScore(comb32k, "x")).toBeNull();
+    expect(
+      bestGrowthRatio(
+        () => matchScore(comb8k, "x"),
+        () => matchScore(comb32k, "x"),
+      ),
+    ).toBeLessThan(8);
+  });
+
   it("handles 7,000-sign queries without overflowing the stack", () => {
     const long = "a".repeat(7000);
     expect(matchScore(long, "b")).toBeNull();
@@ -224,14 +301,37 @@ describe("query length limit and bounded work", () => {
     expect(matchScore(`${long}!`, "b")).toBeNull();
   });
 
-  it("handles overlapping caller pinyin and many-word values without blowup", () => {
-    const t0 = performance.now();
-    expect(
-      matchScore(`${"a".repeat(24)}b`, "安".repeat(24), {
-        pinyin: { a: "安", aa: "安" },
-      }),
-    ).toBeNull();
+  it("scales cleanly for overlapping caller pinyin and many-word values", () => {
+    const opts = { pinyin: { a: "安", aa: "安" } };
+    expect(matchScore(`${"a".repeat(24)}b`, "安".repeat(24), opts)).toBeNull();
     expect(matchScore("guge", "aa ".repeat(1600))).toBeNull();
-    expect(performance.now() - t0).toBeLessThan(50);
+
+    const q7 = `${"a".repeat(7)}b`;
+    const v7 = "安".repeat(7);
+    const q28 = `${"a".repeat(28)}b`;
+    const v28 = "安".repeat(28);
+    expect(
+      bestGrowthRatio(
+        () => {
+          for (let i = 0; i < 10; i++) matchScore(q7, v7, opts);
+        },
+        () => {
+          for (let i = 0; i < 10; i++) matchScore(q28, v28, opts);
+        },
+      ),
+    ).toBeLessThan(20);
+
+    const words1600 = "aa ".repeat(1600);
+    const words6400 = "aa ".repeat(6400);
+    expect(
+      bestGrowthRatio(
+        () => {
+          for (let i = 0; i < 4; i++) matchScore("guge", words1600);
+        },
+        () => {
+          for (let i = 0; i < 4; i++) matchScore("guge", words6400);
+        },
+      ),
+    ).toBeLessThan(12);
   });
 });
