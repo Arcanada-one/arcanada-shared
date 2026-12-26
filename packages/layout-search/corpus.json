@@ -523,10 +523,10 @@
       "match": false
     },
     {
-      "group": "no-false-hit-punctuation",
+      "group": "punctuation",
       "query": "git.",
       "values": ["GitHub"],
-      "match": false
+      "match": true
     },
     {
       "group": "pinyin",
@@ -580,6 +580,36 @@
       "group": "no-false-hit-layout",
       "query": ".;",
       "values": ["Южный"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "<>",
+      "values": ["бюро"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "...",
+      "values": ["ююю"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "[]",
+      "values": ["хъ"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": ",.",
+      "values": ["абю"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "1;",
+      "values": ["1ж"],
       "match": false
     },
     {
@@ -652,6 +682,120 @@
       "group": "no-false-hit-pinyin",
       "query": "gesou",
       "values": ["谷歌 搜索"],
+      "match": false
+    },
+    {
+      "group": "punctuation",
+      "query": "node.",
+      "values": ["NodeJS"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "e-",
+      "values": ["Email"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "git h",
+      "values": ["GitHub"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "e-m",
+      "values": ["Email"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "node.j",
+      "values": ["NodeJS"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "1.25",
+      "values": ["125"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "1-25",
+      "values": ["125"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "1_25",
+      "values": ["125"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "12 50",
+      "values": ["1250"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "2026-12-26",
+      "values": ["20261226"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "v1.25",
+      "values": ["v125"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "125",
+      "values": ["1.25"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "1.",
+      "values": ["125"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a b c",
+      "values": ["alphabet"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a b c",
+      "values": ["abstract"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a b c",
+      "values": ["cab"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a b c",
+      "values": ["abacus"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a b c",
+      "values": ["abc"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a b c",
+      "values": ["abcde"],
       "match": false
     }
   ]

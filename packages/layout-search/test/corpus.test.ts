@@ -149,3 +149,89 @@ describe("readings of the built-in table", () => {
     expect(wrongReadings(table)).not.toEqual([]);
   });
 });
+
+describe("digit separators, trailing separators, live typing", () => {
+  it("never joins digits over a separator", () => {
+    for (const [query, value] of [
+      ["1.25", "125"],
+      ["1-25", "125"],
+      ["1_25", "125"],
+      ["12 50", "1250"],
+      ["2026-12-26", "20261226"],
+      ["v1.25", "v125"],
+      ["125", "1.25"],
+      ["1.", "125"],
+      ["v1.", "v125"],
+    ] as const) {
+      expect(matchScore(query, value)).toBeNull();
+    }
+    expect(matchScore("my v1.2", "my-v1.2")).toBe(2);
+    expect(matchScore("1.25", "1-25")).toBe(2);
+  });
+
+  it("ignores a trailing separator after text while keeping a leading one", () => {
+    expect(matchScore("node.", "node.js")).toBe(1);
+    expect(matchScore("node.", "NodeJS")).toBe(2);
+    expect(matchScore("e-", "e-mail")).toBe(1);
+    expect(matchScore("e-", "Email")).toBe(2);
+    expect(matchScore("git.", "GitHub")).toBe(2);
+    expect(matchScore(".git", "GitHub")).toBeNull();
+    expect(matchScore(".", "ю")).toBeNull();
+    expect(matchScore("...", "ююю")).toBeNull();
+  });
+
+  it("keeps live typing active for a last run while blocking letter-sharing misses", () => {
+    expect(matchScore("git h", "GitHub")).toBe(2);
+    expect(matchScore("e-m", "Email")).toBe(2);
+    expect(matchScore("node.j", "NodeJS")).toBe(2);
+    expect(matchScore("x.c", "Xcom")).toBe(2);
+    for (const value of [
+      "alphabet",
+      "abstract",
+      "cab",
+      "abacus",
+      "abc",
+      "abc de",
+      "abcde",
+    ]) {
+      expect(matchScore("a b c", value)).toBeNull();
+    }
+    expect(matchScore("new s", "News")).toBeNull();
+    expect(matchScore("a.b", "ab cd")).toBeNull();
+    expect(matchScore("a b", "about")).toBeNull();
+    expect(matchScore("a-b-c", "abc de")).toBeNull();
+    expect(matchScore("a.b.c", "abc de")).toBeNull();
+  });
+});
+
+describe("query length limit and bounded work", () => {
+  it("cuts queries longer than 200 signs to 200", () => {
+    const q200 = "a".repeat(200);
+    const variants = queryVariants(`${q200}bcde`);
+    expect(variants[0]).toEqual({ text: q200, converted: false });
+    expect(variants[1]).toEqual({ text: "ф".repeat(200), converted: true });
+    expect(matchScore(`${q200}bcde`, q200)).toBe(0);
+    expect(matchScore("a".repeat(199) + "!", q200)).toBeNull();
+    const emoji = "\u{1F600}";
+    const emojiVariants = queryVariants(emoji.repeat(205));
+    expect(Array.from(emojiVariants[0]?.text ?? "").length).toBe(200);
+  });
+
+  it("handles 7,000-sign queries without overflowing the stack", () => {
+    const long = "a".repeat(7000);
+    expect(matchScore(long, "b")).toBeNull();
+    expect(matchScore(long, long)).toBe(1);
+    expect(matchScore(`${long}!`, "b")).toBeNull();
+  });
+
+  it("handles overlapping caller pinyin and many-word values without blowup", () => {
+    const t0 = performance.now();
+    expect(
+      matchScore(`${"a".repeat(24)}b`, "安".repeat(24), {
+        pinyin: { a: "安", aa: "安" },
+      }),
+    ).toBeNull();
+    expect(matchScore("guge", "aa ".repeat(1600))).toBeNull();
+    expect(performance.now() - t0).toBeLessThan(50);
+  });
+});

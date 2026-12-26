@@ -24,25 +24,45 @@ caller: pass them among the values.
   Latin letters and collapsing of spaces.
 - The query as typed matches anywhere in a value, from one character on.
   Punctuation counts: `c++` does not match `C`.
-- From three characters on (separators not counted), a match at the start of a
-  word may differ in separators: spaces, hyphens, underscores and dots. The name
-  may have more of them than the query anywhere. It may lack one typed between
-  two runs of letters or digits: a space when both runs have two characters or
-  more (`git hub` finds `GitHub`, `new s` does not find `News`), a hyphen,
-  underscore or dot when at least one has (`node.js` finds `NodeJS`, `a-b-c` does
-  not find `abc de`). Several separators in a row that include a space count as
-  a space. Any other separator of the query needs a separator, of any of these
-  kinds, at the same place in the name.
+- Separator-tolerant matching applies at the start of a word for spaces,
+  hyphens, underscores and dots:
+  - Digits never join over a separator in either direction (`1.25`, `1-25`,
+    `2026-12-26`, and `v1.25` do not match `125`, `20261226`, or `v125`; `125`
+    does not match `1.25`; `my v1.2` still matches `my-v1.2`).
+  - A trailing separator after word text is ignored (`node.` finds `NodeJS`,
+    `e-` finds `Email`, `git.` finds `GitHub`), except when ignoring it would
+    join two digits (`1.` does not find `125`). A leading separator stays
+    required (`.git` does not find `GitHub`, `.` does not find `ю`).
+  - From three non-separator characters on, the name may have extra separators
+    between non-digit characters (`email` finds `E-mail`, `vkid` finds `VK ID`).
+  - An internal separator between two word runs may be omitted when both runs
+    have two characters or more for a space (`git hub` finds `GitHub`), or at
+    least one does for `-`, `_`, or `.` (`node.js` finds `NodeJS`, `x.com`
+    finds `Xcom`, `e-mail` finds `Email`). When the last run of the query is a
+    single character still being typed, it may also match as the beginning of a
+    longer word run (`git h` finds `GitHub`, `e-m` finds `Email`, `node.j`
+    finds `NodeJS`), while `new s` does not find `News`, `a.b` does not find
+    `ab cd`, and `a b c`, `a-b-c`, `a.b.c` do not find `abc de` or words that
+    only share letters. Several separators in a row that include a space count
+    as a space.
 - The query is retyped on the other layout only when all its letters are Latin,
   or all Cyrillic. The retyped form needs two characters to match the start of
   a word and three to match inside one, and ranks after every direct match.
-- Limit: a query without letters is never retyped, so a word typed on the
-  punctuation keys alone is not found: `'[` does not find `эх`.
 - Pinyin is read from the query as typed, never from the retyped form.
 - Pinyin needs two Latin letters and starts at a syllable: `ge` finds 谷歌,
   `uge` does not. Tone marks and spaces are optional. Pinyin runs over a space
   of the value only from the start of a word: `gugesousuo` finds `谷歌 搜索`,
   `gesou` does not.
+
+## Limits
+
+- Queries longer than 200 signs (Unicode code points) are cut to 200
+  (`MAX_QUERY_LENGTH`). Separator matching runs without compiling a `RegExp`
+  from query text.
+- A query without letters is never retyped, so a word typed on the punctuation
+  keys alone is not found: `'[` does not find `эх`.
+- `package.json` keeps `"private": true` for now; npm publishing is handled in
+  a separate release task.
 
 ## Pinyin coverage
 
