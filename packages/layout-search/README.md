@@ -28,7 +28,8 @@ caller: pass them among the values.
   start of a word: spaces, hyphens, underscores and dots of a value are ignored,
   and in the query only a space, hyphen or underscore between two letters or
   digits is ignored, never a dot or a sign at either end (`email` finds `E-mail`,
-  `e-mail` finds `Email`, `.git` does not find `GitHub`).
+  `e-mail` finds `Email`, `.git` does not find `GitHub`). The same rule lets
+  `a-b-c` and `a b c` find `abc de`.
 - The query is retyped on the other layout only when all its letters are Latin,
   or all Cyrillic. A query without letters is retyped when all its signs are
   letter keys of the EN layout (`'[` finds `эх`), unless it is one sign repeated
