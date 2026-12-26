@@ -52,10 +52,27 @@ export function normalizeSearchText(value: unknown): string {
     .trim();
 }
 
+/** Punctuation that stands in pairs in ordinary text. */
+const PAIRS = new Set(["[]", "{}", "<>", ",."]);
+
+/**
+ * Whether a query without letters is made of letter keys only, and is neither
+ * one sign repeated nor a usual pair of signs.
+ */
+function onLetterKeys(raw: string): boolean {
+  const signs = Array.from(raw.replace(/\s+/g, ""));
+  return (
+    signs.every((c) => c in EN_TO_RU || c in SHIFTED) &&
+    new Set(signs).size > 1 &&
+    !PAIRS.has(signs.join(""))
+  );
+}
+
 /**
  * The normalized query, then its other-layout form when there is one. A query is
- * retyped only when all its letters are Latin, or all are Cyrillic, and the
- * result has two characters or more.
+ * retyped only when all its letters are Latin, or all are Cyrillic, or it has no
+ * letters and could be a word typed on the punctuation keys of the EN layout.
+ * The result has two characters or more.
  */
 export function queryVariants(query: unknown): QueryVariant[] {
   const raw = clean(query).trim();
@@ -63,11 +80,12 @@ export function queryVariants(query: unknown): QueryVariant[] {
   if (!text) return [];
   const variants: QueryVariant[] = [{ text, converted: false }];
   const letters = raw.match(/\p{L}/gu)?.join("") ?? "";
-  const keys = /^\p{Script=Latin}+$/u.test(letters)
-    ? { ...SHIFTED, ...EN_TO_RU }
-    : /^\p{Script=Cyrillic}+$/u.test(letters)
-      ? RU_TO_EN
-      : null;
+  const keys =
+    /^\p{Script=Latin}+$/u.test(letters) || (!letters && onLetterKeys(raw))
+      ? { ...SHIFTED, ...EN_TO_RU }
+      : /^\p{Script=Cyrillic}+$/u.test(letters)
+        ? RU_TO_EN
+        : null;
   if (keys) {
     const other = normalizeSearchText(
       Array.from(raw, (c) => keys[c] ?? c).join(""),
@@ -87,6 +105,8 @@ const INSIDE = 3;
 const CONVERTED = 4;
 
 const SEPARATORS = /[\s\-_.]+/g;
+/** Separators of a query that a value may be written without. */
+const INNER_SEPARATORS = /(?<=[\p{L}\p{M}\p{N}])[\s\-_]+(?=[\p{L}\p{N}])/gu;
 
 function wordStarts(value: string): number[] {
   const starts: number[] = [];
@@ -102,7 +122,7 @@ function textScore(query: QueryVariant, value: string): number | null {
   if (value.startsWith(q)) return PREFIX;
   const starts = wordStarts(value);
   if (starts.some((i) => value.startsWith(q, i))) return WORD;
-  const compact = q.replace(SEPARATORS, "");
+  const compact = q.replace(INNER_SEPARATORS, "");
   if (
     Array.from(compact).length >= 3 &&
     starts.some((i) =>
@@ -116,12 +136,17 @@ function textScore(query: QueryVariant, value: string): number | null {
   return value.includes(q) ? INSIDE : null;
 }
 
+/** Spaces and apostrophes only separate syllables. */
+const toLatin = (text: string): string => text.replace(/[\s'’]+/g, "");
+
 function readingsByCharacter(
   extra: SearchOptions["pinyin"],
 ): Map<string, string[]> {
   const readings = new Map<string, string[]>();
   for (const table of [PINYIN_TABLE, extra ?? {}]) {
-    for (const [syllable, characters] of Object.entries(table)) {
+    for (const [key, characters] of Object.entries(table)) {
+      const syllable = toLatin(normalizeSearchText(key));
+      if (!syllable) continue;
       for (const c of characters) {
         readings.set(c, [...(readings.get(c) ?? []), syllable]);
       }
@@ -156,10 +181,10 @@ function compile(
     let best: number | null = null;
     for (const raw of typeof values === "string" ? [values] : values) {
       const value = normalizeSearchText(raw);
-      const characters = Array.from(value);
+      const characters = Array.from(value.replace(/ /g, ""));
       for (const variant of variants) {
         let score = textScore(variant, value);
-        const latin = variant.text.replace(/[\s'’]+/g, "");
+        const latin = toLatin(variant.text);
         // Pinyin only as typed: two retyped letters would spell a syllable.
         if (
           !variant.converted &&

@@ -24,14 +24,21 @@ caller: pass them among the values.
   Latin letters and collapsing of spaces.
 - The query as typed matches anywhere in a value, from one character on.
   Punctuation counts: `c++` does not match `C`.
-- From three characters on, spaces, hyphens, underscores and dots are ignored at
-  the start of a word: `email` finds `E-mail`, `vkid` finds `VK ID`.
+- From three characters on, a name may differ from the query in separators at the
+  start of a word: spaces, hyphens, underscores and dots of a value are ignored,
+  and in the query only a space, hyphen or underscore between two letters or
+  digits is ignored, never a dot or a sign at either end (`email` finds `E-mail`,
+  `e-mail` finds `Email`, `.git` does not find `GitHub`).
 - The query is retyped on the other layout only when all its letters are Latin,
-  or all Cyrillic. The retyped form needs two characters to match the start of
-  a word and three to match inside one, and ranks after every direct match.
+  or all Cyrillic. A query without letters is retyped when all its signs are
+  letter keys of the EN layout (`'[` finds `эх`), unless it is one sign repeated
+  or one of `[]`, `{}`, `<>`, `,.`. The retyped form needs two characters to
+  match the start of a word and three to match inside one, and ranks after every
+  direct match.
 - Pinyin is read from the query as typed, never from the retyped form.
 - Pinyin needs two Latin letters and starts at a syllable: `ge` finds 谷歌,
-  `uge` does not. Tone marks and spaces are optional.
+  `uge` does not. Tone marks and spaces are optional, in the query and in the
+  value.
 
 ## Pinyin coverage
 

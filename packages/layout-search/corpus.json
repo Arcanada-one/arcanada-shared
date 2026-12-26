@@ -497,6 +497,96 @@
       "query": "тут",
       "values": ["智能体"],
       "match": false
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "'[",
+      "values": ["эх"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "`;",
+      "values": ["ёж"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "<>",
+      "values": ["бюро"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "...",
+      "values": ["ююю"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "[]",
+      "values": ["хъ"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": ",.",
+      "values": ["абю"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "1;",
+      "values": ["1ж"],
+      "match": false
+    },
+    {
+      "group": "punctuation",
+      "query": "e-mail",
+      "values": ["Email"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "git hub",
+      "values": ["GitHub"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": ".git",
+      "values": ["GitHub"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a.b.c",
+      "values": ["abc de"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "git.",
+      "values": ["GitHub"],
+      "match": false
+    },
+    {
+      "group": "pinyin",
+      "query": "guge sousuo",
+      "values": ["谷歌 搜索"],
+      "match": true
+    },
+    {
+      "group": "pinyin",
+      "query": "gugesousuo",
+      "values": ["谷歌 搜索"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-pinyin",
+      "query": "guge",
+      "values": ["谷 x 歌"],
+      "match": false
     }
   ]
 }
