@@ -8,10 +8,16 @@ export const MAX_QUERY_LENGTH = 200;
 /** Raw query input is cut to this many UTF-16 code units before normalization. */
 const MAX_RAW_QUERY_LENGTH = 1000;
 
+/** Names longer than this many code points are cut to this length. */
+export const MAX_NAME_LENGTH = 500;
+
+/** Raw name input is cut to this many UTF-16 code units before normalization. */
+const MAX_RAW_NAME_LENGTH = 2000;
+
 /** US QWERTY key -> the character of the same key on the RU ЙЦУКЕН layout. */
 export const EN_TO_RU: Readonly<Record<string, string>> = pairKeys(
-  "`qwertyuiop[]asdfghjkl;'zxcvbnm,.",
-  "ёйцукенгшщзхъфывапролджэячсмитьбю",
+  "`qwertyuiop[]asdfghjkl;'zxcvbnm,./",
+  "ёйцукенгшщзхъфывапролджэячсмитьбю.",
 );
 /** The reverse direction. */
 export const RU_TO_EN: Readonly<Record<string, string>> = pairKeys(
@@ -133,6 +139,19 @@ const WORD_START_RE = /^[\p{L}\p{N}]$/u;
 
 function isSeparator(ch: string): boolean {
   return ch === " " || ch === "-" || ch === "_" || ch === ".";
+}
+
+function isNameSeparator(ch: string): boolean {
+  return (
+    isSeparator(ch) ||
+    ch === "," ||
+    ch === ":" ||
+    ch === "/" ||
+    ch === "«" ||
+    ch === "»" ||
+    ch === "&" ||
+    ch === "'"
+  );
 }
 
 function isDigit(ch: string): boolean {
@@ -311,12 +330,7 @@ function matchesSeparator(
   const len = valueChars.length;
 
   if (matcher.leadingRequired) {
-    let sepCount = 0;
-    while (pos < len && isSeparator(valueChars[pos]!)) {
-      sepCount++;
-      pos++;
-    }
-    if (sepCount === 0) return false;
+    if (pos === 0 || !isNameSeparator(valueChars[pos - 1]!)) return false;
   }
 
   if (pos >= len || valueChars[pos] !== matcher.chars[0]) return false;
@@ -325,7 +339,7 @@ function matchesSeparator(
   let requireWordCharAtEnd = false;
   for (let i = 1; i < matcher.chars.length; i++) {
     let sepCount = 0;
-    while (pos < len && isSeparator(valueChars[pos]!)) {
+    while (pos < len && isNameSeparator(valueChars[pos]!)) {
       sepCount++;
       pos++;
     }
@@ -346,7 +360,7 @@ function matchesSeparator(
   }
 
   if (matcher.trailing === "required") {
-    if (pos >= len || !isSeparator(valueChars[pos]!)) return false;
+    if (pos >= len || !isNameSeparator(valueChars[pos]!)) return false;
   } else if (matcher.trailing === "optional-no-digit") {
     if (pos < len && isDigit(valueChars[pos]!)) return false;
   }
@@ -362,7 +376,8 @@ interface PreparedValue {
 }
 
 function prepareValue(raw: string): PreparedValue {
-  const text = normalizeSearchText(raw);
+  const bounded = limitCodeUnits(String(raw ?? ""), MAX_RAW_NAME_LENGTH);
+  const text = limitCodePoints(normalizeSearchText(bounded), MAX_NAME_LENGTH);
   const chars: string[] = [];
   const wordStartChars: number[] = [];
   const wordStartUtf16: number[] = [];

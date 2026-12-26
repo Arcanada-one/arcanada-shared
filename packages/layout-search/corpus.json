@@ -923,6 +923,240 @@
       "query": "москва",
       "values": ["Мо\u0301сква"],
       "match": true
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "gitрги",
+      "values": ["GitHub"],
+      "match": false
+    },
+    {
+      "group": "punctuation",
+      "query": "привет мир",
+      "values": ["Привет, мир"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "hello world",
+      "values": ["Hello, World"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "ооо рога",
+      "values": ["ООО «Рога»"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "1c enterprise",
+      "values": ["1C:Enterprise"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "tcp ip",
+      "values": ["TCP/IP"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "drag drop",
+      "values": ["Drag & Drop"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "cicd",
+      "values": ["CI/CD"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "125",
+      "values": ["1,25"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "125",
+      "values": ["1/25"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "125",
+      "values": ["1:25"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "ab",
+      "values": ["a,b"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "a b",
+      "values": ["a+b"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "hello, world",
+      "values": ["Hello World"],
+      "match": false
+    },
+    {
+      "group": "punctuation",
+      "query": ".netcore",
+      "values": [".NET Core"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": ".net-core",
+      "values": [".NET Core"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": ".env.local",
+      "values": [".env-local"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": ".gitignore",
+      "values": [".git-ignore"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": ".git-hub",
+      "values": [".git hub"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "-testone",
+      "values": ["-test-one"],
+      "match": true
+    },
+    {
+      "group": "punctuation",
+      "query": "_initdb",
+      "values": ["_init_db"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": ".netcore",
+      "values": ["NET Core"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "-testone",
+      "values": ["test-one"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "_initdb",
+      "values": ["init_db"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": ".a b",
+      "values": [".ab"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": ".1.25",
+      "values": [".125"],
+      "match": false
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "zyltrc/lbcr",
+      "values": ["Яндекс.Диск"],
+      "match": true
+    },
+    {
+      "group": "ru-on-en-layout",
+      "query": "ljv/he",
+      "values": ["Дом.ру"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "/",
+      "values": ["."],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "a/",
+      "values": ["ф."],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-layout",
+      "query": "1/2",
+      "values": ["1.2"],
+      "match": false
+    },
+    {
+      "group": "case-and-form",
+      "query": "mcdonalds",
+      "values": ["McDonald’s"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "mcdonalds",
+      "values": ["McDonald's"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "loreal",
+      "values": ["L’Oréal"],
+      "match": true
+    },
+    {
+      "group": "case-and-form",
+      "query": "loreal",
+      "values": ["L'Oreal"],
+      "match": true
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "o'neill",
+      "values": ["ONeill"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "ab",
+      "values": ["a'b"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "125",
+      "values": ["1'25"],
+      "match": false
+    },
+    {
+      "group": "no-false-hit-punctuation",
+      "query": "mc'd",
+      "values": ["McDonald's"],
+      "match": false
     }
   ]
 }

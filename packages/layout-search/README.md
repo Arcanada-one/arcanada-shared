@@ -29,14 +29,19 @@ caller: pass them among the values.
 - The query as typed matches anywhere in a value, from one character on.
   Punctuation counts: `c++` does not match `C`.
 - Separator-tolerant matching applies at the start of a word for spaces,
-  hyphens, underscores and dots:
+  hyphens, underscores and dots; in a value, `,`, `:`, `/`, `«`, `»`, `&`, and
+  `'` also separate words (`hello world` finds `Hello, World`, `1c enterprise`
+  finds `1C:Enterprise`, `tcp ip` finds `TCP/IP`, `mcdonalds` finds `McDonald’s`,
+  while `o'neill` does not find `ONeill`):
   - Digits never join over a separator in either direction (`1.25`, `1-25`,
     `2026-12-26`, and `v1.25` do not match `125`, `20261226`, or `v125`; `125`
     does not match `1.25`; `my v1.2` still matches `my-v1.2`).
   - A trailing separator after word text is ignored (`node.` finds `NodeJS`,
     `e-` finds `Email`, `git.` finds `GitHub`), except when ignoring it would
     join two digits (`1.` does not find `125`). A leading separator stays
-    required (`.git` does not find `GitHub`, `.` does not find `ю`).
+    required (`.git` does not find `GitHub`, `.` does not find `ю`), and when
+    present, separator-tolerant matching applies after it (`.netcore` finds
+    `.NET Core`, `.env.local` finds `.env-local`).
   - From three non-separator characters on, the name may have extra separators
     between non-digit characters (`email` finds `E-mail`, `vkid` finds `VK ID`).
   - An internal separator between two word runs may be omitted when both runs
@@ -52,7 +57,8 @@ caller: pass them among the values.
 - The query is retyped on the other layout only when all its letters are Latin,
   or all Cyrillic, and the translated form holds at least two letters or digits
   (so `лю` does not find `Kafka`, `сю` does not find `Chrome`, `e-` does not
-  find `Услуги`, and `t-` does not find `Ёлка`). The retyped form needs two
+  find `Услуги`, and `t-` does not find `Ёлка`). On EN -> RU, `/` maps to `.`
+  (`zyltrc/lbcr` finds `Яндекс.Диск`). The retyped form needs two
   characters to match the start of a word and three to match inside one, and
   ranks after every direct match.
 - Separator-tolerant matching is built for a retyped query only when the typed
@@ -69,8 +75,9 @@ caller: pass them among the values.
 
 - Raw query input is cut to 1,000 UTF-16 code units (without splitting a
   surrogate pair) before normalization, and then cut to 200 signs (Unicode code
-  points, `MAX_QUERY_LENGTH`). Separator matching runs without compiling a
-  `RegExp` from query text.
+  points, `MAX_QUERY_LENGTH`). Raw value input is cut to 2,000 UTF-16 code
+  units before normalization, and then cut to 500 signs (`MAX_NAME_LENGTH`).
+  Separator matching runs without compiling a `RegExp` from query text.
 - A query without letters is never retyped, so a word typed on the punctuation
   keys alone is not found: `'[` does not find `эх`.
 - Not supported: special letters that do not fold under NFKC/NFD (`ß`, `ø`,

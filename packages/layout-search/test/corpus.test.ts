@@ -3,6 +3,7 @@ import corpus from "../corpus.json";
 import {
   filterBySearch,
   matchScore,
+  MAX_NAME_LENGTH,
   normalizeSearchText,
   PINYIN_TABLE,
   queryVariants,
@@ -333,5 +334,87 @@ describe("query length limit and bounded work", () => {
         },
       ),
     ).toBeLessThan(12);
+  });
+});
+
+describe("name punctuation, leading separators, slash-dot, apostrophe, and name limit", () => {
+  it("treats , : / « » & between words in a name as separators", () => {
+    expect(matchScore("hello world", "Hello, World")).toBe(2);
+    expect(matchScore("привет мир", "Привет, мир")).toBe(2);
+    expect(matchScore("ооо рога", "ООО «Рога»")).toBe(2);
+    expect(matchScore("1c enterprise", "1C:Enterprise")).toBe(2);
+    expect(matchScore("tcp ip", "TCP/IP")).toBe(2);
+    expect(matchScore("drag drop", "Drag & Drop")).toBe(2);
+    expect(matchScore("cicd", "CI/CD")).toBe(2);
+    expect(matchScore("125", "1,25")).toBeNull();
+    expect(matchScore("125", "1/25")).toBeNull();
+    expect(matchScore("125", "1:25")).toBeNull();
+    expect(matchScore("ab", "a,b")).toBeNull();
+    expect(matchScore("a b", "a+b")).toBeNull();
+    expect(matchScore("hello, world", "Hello World")).toBeNull();
+  });
+
+  it("applies separator matching to queries starting with . - _ and maps / to . on RU layout", () => {
+    expect(matchScore(".netcore", ".NET Core")).toBe(2);
+    expect(matchScore(".net-core", ".NET Core")).toBe(2);
+    expect(matchScore(".env.local", ".env-local")).toBe(2);
+    expect(matchScore(".gitignore", ".git-ignore")).toBe(2);
+    expect(matchScore(".git-hub", ".git hub")).toBe(2);
+    expect(matchScore("-testone", "-test-one")).toBe(2);
+    expect(matchScore("_initdb", "_init_db")).toBe(2);
+    expect(matchScore(".netcore", "NET Core")).toBeNull();
+    expect(matchScore("-testone", "test-one")).toBeNull();
+    expect(matchScore("_initdb", "init_db")).toBeNull();
+    expect(matchScore(".a b", ".ab")).toBeNull();
+    expect(matchScore(".1.25", ".125")).toBeNull();
+
+    expect(matchScore("zyltrc/lbcr", "Яндекс.Диск")).toBe(4);
+    expect(matchScore("ljv/he", "Дом.ру")).toBe(4);
+    expect(matchScore("/", ".")).toBeNull();
+    expect(matchScore("a/", "ф.")).toBeNull();
+    expect(matchScore("1/2", "1.2")).toBeNull();
+  });
+
+  it("matches names with an apostrophe when omitted from the query", () => {
+    expect(matchScore("mcdonalds", "McDonald’s")).toBe(2);
+    expect(matchScore("mcdonalds", "McDonald's")).toBe(2);
+    expect(matchScore("loreal", "L’Oréal")).toBe(2);
+    expect(matchScore("loreal", "L'Oreal")).toBe(2);
+    expect(matchScore("o'neill", "ONeill")).toBeNull();
+    expect(matchScore("ab", "a'b")).toBeNull();
+    expect(matchScore("125", "1'25")).toBeNull();
+    expect(matchScore("mc'd", "McDonald's")).toBeNull();
+  });
+
+  it("bounds raw name input before normalization and keeps pathological long-name runtime bounded", () => {
+    expect(MAX_NAME_LENGTH).toBeGreaterThan(200);
+    expect(matchScore("a", `${" ".repeat(2500)}a`)).toBeNull();
+
+    const comb16k = `a${"\u0315\u0300".repeat(8000)}`;
+    const comb64k = `a${"\u0315\u0300".repeat(32000)}`;
+    const t0 = performance.now();
+    expect(matchScore("x", comb64k)).toBeNull();
+    const combMs = performance.now() - t0;
+    expect(combMs).toBeLessThan(50);
+    expect(
+      bestGrowthRatio(
+        () => matchScore("x", comb16k),
+        () => matchScore("x", comb64k),
+      ),
+    ).toBeLessThan(8);
+
+    const han16k = "歌".repeat(16000);
+    const han64k = "歌".repeat(64000);
+    const longPinyinQuery = `${"ge".repeat(99)}gx`;
+    const t1 = performance.now();
+    expect(matchScore(longPinyinQuery, han64k)).toBeNull();
+    const hanMs = performance.now() - t1;
+    expect(hanMs).toBeLessThan(100);
+    expect(
+      bestGrowthRatio(
+        () => matchScore(longPinyinQuery, han16k),
+        () => matchScore(longPinyinQuery, han64k),
+      ),
+    ).toBeLessThan(8);
   });
 });
